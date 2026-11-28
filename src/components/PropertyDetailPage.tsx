@@ -19,6 +19,17 @@ import {
 import type { Property } from '../types/property';
 import { GoogleMapsButton } from './GoogleMapsButton';
 
+const getYouTubeVideoId = (url?: string): string | null => {
+  if (!url) return null;
+  const trimmed = url.trim();
+  const match =
+    trimmed.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/) ||
+    trimmed.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{6,})/) ||
+    trimmed.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{6,})/) ||
+    trimmed.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
+  return match ? match[1] : null;
+};
+
 interface PropertyDetailPageProps {
   property: Property;
   onBack: () => void;
@@ -254,48 +265,92 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
           {/* VIDEOS TAB CONTENT */}
           {activeMediaTab === 'videos' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {(property.videos || []).map((vid, idx) => (
-                <div
-                  key={idx}
-                  className="bg-slate-900 rounded-3xl border border-amber-500/25 overflow-hidden shadow-xl flex flex-col"
-                >
-                  {vid.url ? (
-                    <video controls className="w-full aspect-video bg-black">
-                      <source src={vid.url} type="video/mp4" />
-                    </video>
-                  ) : (
-                    <div className="media-overlay-dark relative aspect-video bg-[#140c09] flex flex-col items-center justify-center p-6 text-center">
-                      <img
-                        src={property.images[idx + 1] || property.images[0]}
-                        alt={vid.title}
-                        className="absolute inset-0 w-full h-full object-cover opacity-25"
-                      />
-                      <div className="relative z-10 flex flex-col items-center space-y-3">
-                        <div className="w-14 h-14 rounded-full bg-amber-500/20 border border-amber-400/60 flex items-center justify-center text-amber-400">
-                          <PlayCircle className="w-8 h-8" />
+              {(property.videos || []).map((vid, idx) => {
+                const ytId = getYouTubeVideoId(vid.url);
+                return (
+                  <div
+                    key={idx}
+                    className="bg-slate-900 rounded-3xl border border-amber-500/25 overflow-hidden shadow-xl flex flex-col"
+                  >
+                    {ytId ? (
+                      <>
+                        <div className="relative aspect-video bg-black w-full">
+                          <iframe
+                            src={`https://www.youtube.com/embed/${ytId}?rel=0`}
+                            title={vid.title}
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowFullScreen
+                            className="w-full h-full border-0"
+                          />
                         </div>
-                        <h4 className="font-bold text-white text-sm sm:text-base max-w-sm">
-                          {vid.title}
-                        </h4>
-                        <p className="text-[11px] text-slate-300 max-w-xs">
-                          Full on-site walkthrough video available directly via WhatsApp from our advisory desk.
-                        </p>
-                        <a
-                          href={getWhatsappInquiryUrl(
-                            `Hello Ajarwal Real Estate Group! Please send me the site tour video ("${vid.title}") for ${property.title}.`
+                        <div className="p-4 flex items-center justify-between gap-3 border-t border-slate-800">
+                          <div className="min-w-0">
+                            <h4 className="font-bold text-white text-xs sm:text-sm truncate">
+                              {vid.title}
+                            </h4>
+                            {vid.duration && (
+                              <span className="text-[11px] text-amber-400 font-semibold">
+                                {vid.duration}
+                              </span>
+                            )}
+                          </div>
+                          {vid.url && (
+                            <a
+                              href={vid.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 text-[11px] font-bold transition"
+                            >
+                              <span>YouTube</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
                           )}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-[#df9b58] text-slate-950 font-extrabold text-xs shadow-lg hover:brightness-110 transition"
-                        >
-                          <MessageCircle className="w-4 h-4" />
-                          <span>Get Site Video on WhatsApp</span>
-                        </a>
+                        </div>
+                      </>
+                    ) : vid.url ? (
+                      <>
+                        <video controls className="w-full aspect-video bg-black">
+                          <source src={vid.url} type="video/mp4" />
+                        </video>
+                        <div className="p-4 border-t border-slate-800">
+                          <h4 className="font-bold text-white text-xs sm:text-sm">{vid.title}</h4>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="media-overlay-dark relative aspect-video bg-[#140c09] flex flex-col items-center justify-center p-6 text-center">
+                        <img
+                          src={property.images[idx + 1] || property.images[0]}
+                          alt={vid.title}
+                          className="absolute inset-0 w-full h-full object-cover opacity-25"
+                        />
+                        <div className="relative z-10 flex flex-col items-center space-y-3">
+                          <div className="w-14 h-14 rounded-full bg-amber-500/20 border border-amber-400/60 flex items-center justify-center text-amber-400">
+                            <PlayCircle className="w-8 h-8" />
+                          </div>
+                          <h4 className="font-bold text-white text-sm sm:text-base max-w-sm">
+                            {vid.title}
+                          </h4>
+                          <p className="text-[11px] text-slate-300 max-w-xs">
+                            Full on-site walkthrough video available directly via WhatsApp from our advisory desk.
+                          </p>
+                          <a
+                            href={getWhatsappInquiryUrl(
+                              `Hello Ajarwal Real Estate Group! Please send me the site tour video ("${vid.title}") for ${property.title}.`
+                            )}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-[#df9b58] text-slate-950 font-extrabold text-xs shadow-lg hover:brightness-110 transition"
+                          >
+                            <MessageCircle className="w-4 h-4" />
+                            <span>Get Site Video on WhatsApp</span>
+                          </a>
+                        </div>
                       </div>
-                    </div>
-                  )}
-                </div>
-              ))}
+                    )}
+                  </div>
+                );
+              })}
             </div>
           )}
         </section>

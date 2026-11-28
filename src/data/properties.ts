@@ -39,12 +39,14 @@ export const PROPERTIES_DATA: Property[] = [
     ],
     videos: [
       {
-        title: 'Entrance Gate & 100 ft Main Road Site Walkthrough',
-        duration: 'On-Site Video'
+        title: 'Weekend Farms — Full Site Walkthrough Video',
+        duration: 'Site Tour Video',
+        url: 'https://youtu.be/uWYBYb2NEfo'
       },
       {
-        title: 'Internal 40 ft / 60 ft Paver Roads & Farmhouse Blocks Tour',
-        duration: 'On-Site Video'
+        title: 'Weekend Farms — Farmhouse Site Reel (Shorts)',
+        duration: 'Site Short',
+        url: 'https://youtube.com/shorts/9Ce9US7y9rM?feature=share'
       }
     ],
     description:
