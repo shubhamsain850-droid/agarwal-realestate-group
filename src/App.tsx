@@ -14,18 +14,66 @@ import { MobileBottomBar } from './components/MobileBottomBar';
 import { ThemeSelectorModal } from './components/ThemeSelectorModal';
 import { PROPERTIES_DATA } from './data/properties';
 import type { Property, PropertyCategory } from './types/property';
-import type { BlogArticle } from './data/blogs';
+import { FLAGSHIP_BLOGS, type BlogArticle } from './data/blogs';
 import { Building, MapPin } from 'lucide-react';
 
+const PROPERTY_SLUG_MAP: Record<string, string> = {
+  'ds-enclave': 'prop-plot-balawala-ds-enclave',
+  'weekend-farms': 'prop-farmhouse-hirapura-weekend-farms'
+};
+
+const getPropertySlug = (prop: Property): string => {
+  const entry = Object.entries(PROPERTY_SLUG_MAP).find(([, id]) => id === prop.id);
+  return entry ? entry[0] : prop.id;
+};
+
+const getInitialRouteState = () => {
+  if (typeof window === 'undefined') {
+    return { category: 'all' as PropertyCategory | 'all', property: null as Property | null, blog: null as BlogArticle | null };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const propParam = params.get('property');
+  const blogParam = params.get('blog');
+  const catParam = params.get('category') as PropertyCategory | 'all' | null;
+
+  const matchedProp = propParam
+    ? PROPERTIES_DATA.find((p) => p.id === propParam || p.id === PROPERTY_SLUG_MAP[propParam]) || null
+    : null;
+  const matchedBlog = blogParam
+    ? FLAGSHIP_BLOGS.find((b) => b.slug === blogParam || b.id === blogParam) || null
+    : null;
+  const validCategories: (PropertyCategory | 'all')[] = ['all', 'plot', 'villa', 'farmhouse', 'commercial', 'land', 'hotel-resort'];
+  const matchedCat = catParam && validCategories.includes(catParam) ? catParam : 'all';
+
+  return { category: matchedCat, property: matchedProp, blog: matchedBlog };
+};
+
 export function App() {
-  const [activeCategory, setActiveCategory] = useState<PropertyCategory | 'all'>('all');
+  const initialRoute = useMemo(getInitialRouteState, []);
+  const [activeCategory, setActiveCategory] = useState<PropertyCategory | 'all'>(initialRoute.category);
   const [activeSubCategory, setActiveSubCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLocation, setSelectedLocation] = useState('all');
-  const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
-  const [selectedBlog, setSelectedBlog] = useState<BlogArticle | null>(null);
+  const [selectedProperty, setSelectedProperty] = useState<Property | null>(initialRoute.property);
+  const [selectedBlog, setSelectedBlog] = useState<BlogArticle | null>(initialRoute.blog);
   const [showCalculator, setShowCalculator] = useState(false);
   const [showPartnerModal, setShowPartnerModal] = useState(false);
+
+  const syncUrlParams = (updates: { property?: Property | null; blog?: BlogArticle | null; category?: PropertyCategory | 'all' }) => {
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete('property');
+    url.searchParams.delete('blog');
+    url.searchParams.delete('category');
+    if (updates.property) {
+      url.searchParams.set('property', getPropertySlug(updates.property));
+    } else if (updates.blog) {
+      url.searchParams.set('blog', updates.blog.slug);
+    } else if (updates.category && updates.category !== 'all') {
+      url.searchParams.set('category', updates.category);
+    }
+    window.history.replaceState({}, '', url.toString());
+  };
 
   const handleCategoryChange = (
     cat: PropertyCategory | 'all',
@@ -36,6 +84,7 @@ export function App() {
     setSelectedBlog(null);
     setActiveCategory(cat);
     setActiveSubCategory(subCategory);
+    syncUrlParams({ category: cat });
     if (shouldScroll) {
       setTimeout(() => scrollToSection('properties'), 60);
     }
@@ -44,14 +93,28 @@ export function App() {
   const openPropertyFullPage = (prop: Property, jumpToVisit: boolean = false) => {
     setSelectedBlog(null);
     setSelectedProperty(prop);
+    syncUrlParams({ property: prop });
     if (jumpToVisit) {
       setTimeout(() => scrollToSection('book-visit-section'), 120);
     }
   };
 
+  const openBlogReader = (article: BlogArticle) => {
+    setSelectedProperty(null);
+    setSelectedBlog(article);
+    syncUrlParams({ blog: article });
+  };
+
+  const closeDetailView = () => {
+    setSelectedProperty(null);
+    setSelectedBlog(null);
+    syncUrlParams({ category: activeCategory });
+  };
+
   const openInsightsSection = () => {
     setSelectedProperty(null);
     setSelectedBlog(null);
+    syncUrlParams({ category: activeCategory });
     setTimeout(() => scrollToSection('insights'), 60);
   };
 
@@ -60,6 +123,7 @@ export function App() {
     setActiveSubCategory('all');
     setSelectedLocation('all');
     setSearchQuery('');
+    syncUrlParams({ category: 'all' });
   };
 
   // Location / Area Subcategories for the active category
@@ -95,11 +159,32 @@ export function App() {
       if (searchQuery.trim()) {
         const query = searchQuery.toLowerCase();
         const matchesTitle = prop.title.toLowerCase().includes(query);
+        const matchesLocation = prop.location.toLowerCase().includes(query);
         const matchesSub = prop.subLocation.toLowerCase().includes(query);
         const matchesSubCat = (prop.subCategory || '').toLowerCase().includes(query);
+        const matchesApproval = prop.approvalStatus.toLowerCase().includes(query);
         const matchesDesc = prop.description.toLowerCase().includes(query);
         const matchesHighlights = prop.highlights.some((h) => h.toLowerCase().includes(query));
-        if (!matchesTitle && !matchesSub && !matchesSubCat && !matchesDesc && !matchesHighlights) {
+        const matchesAmenities = prop.amenities.some((a) => a.toLowerCase().includes(query));
+        const matchesEcosystem = prop.nearbyEcosystem
+          ? [
+              ...prop.nearbyEcosystem.localityAndCivic,
+              ...prop.nearbyEcosystem.healthcare,
+              ...prop.nearbyEcosystem.hospitalityAndLeisure,
+              ...prop.nearbyEcosystem.educationAndConveniences
+            ].some((item) => item.toLowerCase().includes(query))
+          : false;
+        if (
+          !matchesTitle &&
+          !matchesLocation &&
+          !matchesSub &&
+          !matchesSubCat &&
+          !matchesApproval &&
+          !matchesDesc &&
+          !matchesHighlights &&
+          !matchesAmenities &&
+          !matchesEcosystem
+        ) {
           return false;
         }
       }
@@ -140,13 +225,13 @@ export function App() {
       {selectedBlog ? (
         <BlogReaderPage
           article={selectedBlog}
-          onBack={() => setSelectedBlog(null)}
+          onBack={closeDetailView}
           onOpenProperty={(p) => openPropertyFullPage(p)}
         />
       ) : selectedProperty ? (
         <PropertyDetailPage
           property={selectedProperty}
-          onBack={() => setSelectedProperty(null)}
+          onBack={closeDetailView}
         />
       ) : (
         <>
@@ -278,7 +363,7 @@ export function App() {
           <MarketGuide />
 
           {/* Flagship SEO Research Blogs */}
-          <BlogSection onSelectBlog={(article) => setSelectedBlog(article)} />
+          <BlogSection onSelectBlog={openBlogReader} />
         </>
       )}
 

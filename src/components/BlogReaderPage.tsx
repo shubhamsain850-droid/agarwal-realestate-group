@@ -31,9 +31,29 @@ export const BlogReaderPage: React.FC<BlogReaderPageProps> = ({
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     const prevTitle = document.title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    const prevDesc = metaDesc?.getAttribute('content') || '';
+
     document.title = `${article.title} | Ajarwal Real Estate Group`;
+    if (metaDesc) metaDesc.setAttribute('content', article.summary);
+
+    const ldScript = document.createElement('script');
+    ldScript.id = 'dynamic-blog-ld';
+    ldScript.type = 'application/ld+json';
+    ldScript.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: article.title,
+      description: article.summary,
+      keywords: article.targetKeywords.join(', '),
+      author: { '@type': 'Organization', name: 'Ajarwal Real Estate Group' }
+    });
+    document.head.appendChild(ldScript);
+
     return () => {
       document.title = prevTitle;
+      if (metaDesc && prevDesc) metaDesc.setAttribute('content', prevDesc);
+      document.getElementById('dynamic-blog-ld')?.remove();
     };
   }, [article]);
 
@@ -55,7 +75,7 @@ export const BlogReaderPage: React.FC<BlogReaderPageProps> = ({
               onClick={() => onOpenProperty(relatedProperty)}
               className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-[#df9b58] to-[#c86446] hover:brightness-110 text-slate-950 font-extrabold text-xs shadow-lg transition cursor-pointer flex items-center gap-1"
             >
-              <span>View Hirapura Project</span>
+              <span>View {relatedProperty.location.split(',')[0]} Project</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           )}

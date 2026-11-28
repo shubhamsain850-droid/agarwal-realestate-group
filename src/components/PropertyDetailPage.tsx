@@ -52,7 +52,44 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
     setSelectedImageIndex(0);
     setActiveMediaTab('photos');
     setIsBooked(false);
-  }, [property.id]);
+
+    const prevTitle = document.title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    const prevDesc = metaDesc?.getAttribute('content') || '';
+
+    document.title = `${property.title} (${property.pricePerUnit}) | ${property.location}, Jaipur | Ajarwal Real Estate Group`;
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        `${property.title} in ${property.subLocation}. ${property.approvalStatus}, sizes ${property.areaSize} ${property.areaSizeUnit} at ${property.pricePerUnit}. Up to ${property.bankLoanPercentage}% bank loan.`
+      );
+    }
+
+    const ldScript = document.createElement('script');
+    ldScript.id = 'dynamic-property-ld';
+    ldScript.type = 'application/ld+json';
+    ldScript.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: property.title,
+      description: property.description,
+      image: property.images.map((img) => `https://ajarwal-realestate-group.pages.dev${img}`),
+      brand: { '@type': 'Organization', name: 'Ajarwal Real Estate Group' },
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'INR',
+        price: String(property.price),
+        availability: 'https://schema.org/InStock'
+      }
+    });
+    document.head.appendChild(ldScript);
+
+    return () => {
+      document.title = prevTitle;
+      if (metaDesc && prevDesc) metaDesc.setAttribute('content', prevDesc);
+      document.getElementById('dynamic-property-ld')?.remove();
+    };
+  }, [property]);
 
   const handleBookingSubmit = (e: React.FormEvent) => {
     e.preventDefault();

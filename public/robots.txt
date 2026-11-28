@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ajarwalrealestategroup.com/sitemap.xml
+Sitemap: https://ajarwal-realestate-group.pages.dev/sitemap.xml

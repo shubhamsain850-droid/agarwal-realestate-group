@@ -1,23 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ajarwalrealestategroup.com/</loc>
+    <loc>https://ajarwal-realestate-group.pages.dev/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ajarwalrealestategroup.com/#properties</loc>
+    <loc>https://ajarwal-realestate-group.pages.dev/?property=ds-enclave</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://ajarwal-realestate-group.pages.dev/?property=weekend-farms</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://ajarwal-realestate-group.pages.dev/?category=plot</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ajarwalrealestategroup.com/#insights</loc>
+    <loc>https://ajarwal-realestate-group.pages.dev/?category=farmhouse</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ajarwalrealestategroup.com/#calculator</loc>
+    <loc>https://ajarwal-realestate-group.pages.dev/?blog=balawala-diggi-road-jda-rera-plots-jaipur-guide</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ajarwal-realestate-group.pages.dev/?blog=100-150-200-gaj-jda-plots-sanganer-diggi-road-jaipur</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ajarwal-realestate-group.pages.dev/?blog=mahindra-sez-hirapura-farmhouse-investment-guide-jaipur</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ajarwal-realestate-group.pages.dev/?blog=90a-conversion-vs-jda-patta-vs-agriculture-registry-rajasthan</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ajarwal-realestate-group.pages.dev/?blog=ajmer-road-jaipur-property-comparison-hirapura-bhankrota-boraj</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ajarwal-realestate-group.pages.dev/?blog=jaipur-ring-road-diggi-renwal-infrastructure-impact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
