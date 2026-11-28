@@ -13,10 +13,10 @@ export const MarketGuide: React.FC = () => {
           </div>
 
           <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
-            Why Invest in the Mahindra SEZ & Ajmer Road Belt?
+            Jaipur’s High-Growth Real Estate Corridors
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            The Hirapura – Ajmer Road corridor around Mahindra World City SEZ is one of Jaipur's rapidly developing industrial, warehousing, and weekend farmhouse growth zones.
+            Strategic residential & weekend investment opportunities across Mahindra SEZ – Hirapura and Diggi Road – Balawala (Ring Road, Sanganer) with hospitals, universities, and hospitality hubs nearby.
           </p>
         </div>
 
@@ -28,10 +28,10 @@ export const MarketGuide: React.FC = () => {
             </div>
             <h3 className="font-bold text-white text-base mb-2 flex items-center gap-2">
               <Building2 className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Mahindra World City SEZ</span>
+              <span>Mahindra SEZ & Sitapura</span>
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Surrounded by major corporate campuses including Infosys, JCB, Deutsche Bank, Genpact, Wipro, ICICI Bank, MetLife, Mahindra & Mahindra, and Nagarro.
+              Anchored by Infosys, JCB, Deutsche Bank, Wipro & Nagarro in Mahindra World City, plus Sitapura Industrial & Flipkart/Amazon warehousing corridors.
             </p>
           </div>
 
@@ -40,11 +40,11 @@ export const MarketGuide: React.FC = () => {
               02
             </div>
             <h3 className="font-bold text-white text-base mb-2 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Logistics & Warehousing Hub</span>
+              <Route className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>Ring Road & Diggi Road</span>
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Situated within the rapidly expanding commercial warehousing corridor near Oswal Warehouse, Flipkart, and Amazon logistics hubs driving steady land appreciation.
+              Balawala & Hirapura corridors link Jaipur Ring Road, Ajmer Road, Tonk Road, Airport (15–27 km), and Muhana Mandi for high capital appreciation.
             </p>
           </div>
 
@@ -53,11 +53,11 @@ export const MarketGuide: React.FC = () => {
               03
             </div>
             <h3 className="font-bold text-white text-base mb-2 flex items-center gap-2">
-              <Route className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>100 ft & Ring Road Access</span>
+              <TrendingUp className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>Hospitals, Schools & Resorts</span>
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Connected via 100 ft wide approach road linking Mahindra World City and Jaipur–Diggi Road, with easy connectivity to Renwal Road and Muhana Ring Road.
+              Close to Manipal & Poornima Universities, Mahatma Gandhi, Narayana & Jaipur Medical Hospitals, Chokhi Dhani, Swapanlok & Park Jewels Resorts.
             </p>
           </div>
 
@@ -67,10 +67,10 @@ export const MarketGuide: React.FC = () => {
             </div>
             <h3 className="font-bold text-white text-base mb-2 flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Direct Registry & Loan</span>
+              <span>Verified Titles & Bank Loans</span>
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Clean documentation and registry process with organized plot demarcation, internal paver roads, boundary walls, and up to 70% loan assistance.
+              Choose JDA & RERA approved residential plots in DS Enclave (80% loan) or registry-ready Weekend Farms in Hirapura (70% loan) with full transparency.
             </p>
           </div>
         </div>

@@ -49,6 +49,17 @@ export interface Property {
   highlights: string[];
   amenities: string[];
   corporateHubs?: string[];
+  nearbyEcosystem?: {
+    localityAndCivic: string[];
+    healthcare: string[];
+    hospitalityAndLeisure: string[];
+    educationAndConveniences: string[];
+  };
+  investorGrowthDrivers?: {
+    title: string;
+    metric: string;
+    detail: string;
+  }[];
   distanceMilestones: { label: string; distance: string }[];
   readyToRegistry: boolean;
 }

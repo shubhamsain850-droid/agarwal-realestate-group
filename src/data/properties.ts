@@ -103,6 +103,55 @@ export const PROPERTIES_DATA: Property[] = [
       { label: '200 ft Ajmer Road', distance: '24 km' },
       { label: 'Jaipur Intl. Airport', distance: '27 km' }
     ],
+    nearbyEcosystem: {
+      localityAndCivic: [
+        'Mahindra World City SEZ (Infosys, JCB, Genpact, Wipro, Deutsche Bank, ICICI)',
+        'Oswal, Flipkart & Amazon Logistics & Warehousing Hub',
+        '100 ft Main Link Connecting Mahindra SEZ & Jaipur–Diggi Road',
+        'Muhana Ring Road (9 km) & Jaipur Ring Road (17 km)',
+        'Ajmer Road 200 ft (24 km) & Jaipur Intl. Airport (27 km)'
+      ],
+      healthcare: [
+        'Jaipur Medical College & Hospital (Kalwara, Near Mahindra SEZ)',
+        'Arya Hospital & Medical College (Omaxe City, Ajmer Road)',
+        'Ashok Hospital & Research Centre (Bhankrota Choraha)',
+        'Dulet Hospital & Emergency Care (Bhankrota, Ajmer Road)'
+      ],
+      hospitalityAndLeisure: [
+        'Swapanlok Farms & Resorts (Sanjharia, Ajmer Highway)',
+        'The Palace by Park Jewels Hotels & Resorts (Mahapura)',
+        'Kanchan Kesari Village Resort & The Timber Garden Resort',
+        'Ginger Jaipur & Hotel GKB Marvel (Near Mahindra SEZ)',
+        '2 On-Site Landscaped Parks & Green Belt Tree Plantation'
+      ],
+      educationAndConveniences: [
+        'Manipal University Jaipur (MUJ — Dehmi Kalan, Ajmer Expressway)',
+        'JK Lakshmipat University (JKLU — Mahindra SEZ Corridor)',
+        'Front Commercial Shops Strip (15 × 30 ft) at Township Entrance',
+        'Electricity Poles Installed, Boundary Walls & RCC Gate',
+        '60 ft & 40 ft Internal Interlocking Paver Roads'
+      ]
+    },
+    investorGrowthDrivers: [
+      {
+        title: 'Mahindra SEZ Corporate Anchor',
+        metric: 'IT & Industrial Hub',
+        detail:
+          'Direct proximity to Infosys, JCB, Wipro, Deutsche Bank, Genpact, and Nagarro drives sustained executive residential & weekend retreat demand.'
+      },
+      {
+        title: 'National E-Commerce Logistics Belt',
+        metric: 'Warehousing Growth',
+        detail:
+          'Adjacent Flipkart, Amazon & Oswal warehousing corridor with 100 ft SEZ–Diggi Road access accelerates commercial and plotted land utility.'
+      },
+      {
+        title: 'Accessible Entry with 70% Loan',
+        metric: '₹11,950 / Gaj',
+        detail:
+          'Large 300–3,000 Gaj farmhouse plots with Agriculture Registry and up to 70% loan assistance offer strong appreciation headroom along South–West Jaipur.'
+      }
+    ],
     readyToRegistry: true
   },
   {
@@ -176,6 +225,56 @@ export const PROPERTIES_DATA: Property[] = [
       { label: 'Shiv Habitat City (JDA)', distance: 'Adjacent Scheme' },
       { label: 'Sanganer Tehsil Zone-11', distance: 'JDA Zone-11' },
       { label: 'Jaipur City Access', distance: 'Seamless Link' }
+    ],
+    nearbyEcosystem: {
+      localityAndCivic: [
+        'Adjacent Established JDA Schemes: Shiv Habitat City & Vastu Enclave',
+        'Jaipur Ring Road Intersection (Smooth Link to Ajmer, Tonk & Agra Roads)',
+        'Muhana Mandi (Asia’s Largest Fruit & Vegetable Hub via Ring Road)',
+        'Sitapura Industrial Area & RIICO Institutional Corridor (~10–15 Min)',
+        'Sanganer Town, Railway Station & Jaipur Intl. Airport (~15–20 Min)'
+      ],
+      healthcare: [
+        'Bagra Hospital (Balawala / Sanganer Vicinity)',
+        'Mahatma Gandhi Hospital (Sitapura Medical Belt)',
+        'Narayana Multispeciality Hospital (Sanganer / Pratap Nagar)',
+        'Apex Hospital & EHCC Hospital Corridor (Tonk Road)',
+        'Fortis Escorts Hospital (Jagatpura / Malviya Nagar Link)'
+      ],
+      hospitalityAndLeisure: [
+        'Chokhi Dhani Ethnic Village Resort (Tonk Road ~10–15 Min)',
+        'Dedicated On-Site Landscaped Park (796.13 Sq. Mtr.) & Kids Play Area',
+        'Dedicated On-Site Gated Township Temple',
+        'Pancholi Swimming Pool Guest House & Family Dining (Balawala)',
+        'Developing Farmhouse, Banquet & Weekend Leisure Belt Along Ring Road'
+      ],
+      educationAndConveniences: [
+        'Ashutosh International School, Sand Dunes Academy & Sine International',
+        'Sadguru Institute of Professional Education (Balawala)',
+        'Poornima University & Sitapura / Pratap Nagar Coaching Hub',
+        'Underground Water Line, Underground Light & Electricity Lines',
+        '24×7 Security, CCTV Cameras, Solar Lights & Rainwater Harvesting'
+      ]
+    },
+    investorGrowthDrivers: [
+      {
+        title: 'Jaipur Ring Road & Diggi Road Node',
+        metric: 'Multi-Highway Access',
+        detail:
+          'Positioned along Diggi–Malpura Road right near the Jaipur Ring Road, linking Sitapura, Tonk Road, Ajmer Road, and Agra Road seamlessly.'
+      },
+      {
+        title: 'Established JDA Township Cluster',
+        metric: 'JDA Zone-11 Belt',
+        detail:
+          'Flanked by JDA-approved townships like Shiv Habitat City & Vastu Enclave in Hargun Ki Nangal (Sanganer), driving organic end-user home construction.'
+      },
+      {
+        title: 'JDA + RERA Safety with 80% Loan',
+        metric: '₹37,900 / Gaj',
+        detail:
+          'Full JDA & RERA compliance, underground utilities, and up to 80% SBI/HDFC financing offer lower entry rates than inner Tonk Road or Mansarovar.'
+      }
     ],
     readyToRegistry: true
   }

@@ -14,7 +14,11 @@ import {
   Calendar,
   Phone,
   PlayCircle,
-  Landmark
+  Landmark,
+  TrendingUp,
+  HeartPulse,
+  Hotel,
+  GraduationCap
 } from 'lucide-react';
 import type { Property } from '../types/property';
 import { GoogleMapsButton } from './GoogleMapsButton';
@@ -513,6 +517,135 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
             </div>
           )}
         </section>
+
+        {/* SECTION 3B: INVESTOR AREA GROWTH DRIVERS & NEARBY LOCALITY ECOSYSTEM */}
+        {property.investorGrowthDrivers && property.investorGrowthDrivers.length > 0 && (
+          <section className="bg-slate-900 rounded-3xl p-6 border border-amber-500/25 space-y-5 shadow-xl">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                  <TrendingUp className="w-3.5 h-3.5" />
+                  <span>Investor Intelligence</span>
+                </div>
+                <h2 className="font-serif text-xl sm:text-2xl font-bold text-white mt-0.5">
+                  Area Growth & Capital Appreciation Drivers
+                </h2>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {property.investorGrowthDrivers.map((driver, idx) => (
+                <div
+                  key={idx}
+                  className="bg-slate-950 p-5 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition space-y-2.5"
+                >
+                  <div className="inline-block px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
+                    {driver.metric}
+                  </div>
+                  <h3 className="font-bold text-white text-sm sm:text-base leading-snug">
+                    {driver.title}
+                  </h3>
+                  <p className="text-xs text-slate-400 leading-relaxed">{driver.detail}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {property.nearbyEcosystem && (
+          <section className="space-y-5">
+            <div>
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-white">
+                Nearby Locality, Hospitals, Hospitality & Conveniences
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                Verified surrounding townships, medical hubs, leisure resorts, schools, and utility infrastructure around {property.location}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {/* Surrounding Locality & Civic Hubs */}
+              <div className="bg-slate-900 rounded-3xl p-6 border border-slate-800 space-y-3.5">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400">
+                    <MapPin className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif text-base sm:text-lg font-bold text-white">
+                    Surrounding Locality & Transit
+                  </h3>
+                </div>
+                <ul className="space-y-2">
+                  {property.nearbyEcosystem.localityAndCivic.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-xs text-slate-300 leading-relaxed">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Hospitals & Healthcare */}
+              <div className="bg-slate-900 rounded-3xl p-6 border border-slate-800 space-y-3.5">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400">
+                    <HeartPulse className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif text-base sm:text-lg font-bold text-white">
+                    Hospitals & Healthcare
+                  </h3>
+                </div>
+                <ul className="space-y-2">
+                  {property.nearbyEcosystem.healthcare.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-xs text-slate-300 leading-relaxed">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Hospitality, Resorts & Leisure */}
+              <div className="bg-slate-900 rounded-3xl p-6 border border-slate-800 space-y-3.5">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400">
+                    <Hotel className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif text-base sm:text-lg font-bold text-white">
+                    Hospitality, Resorts & Leisure
+                  </h3>
+                </div>
+                <ul className="space-y-2">
+                  {property.nearbyEcosystem.hospitalityAndLeisure.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-xs text-slate-300 leading-relaxed">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Schools, Universities & Conveniences */}
+              <div className="bg-slate-900 rounded-3xl p-6 border border-slate-800 space-y-3.5">
+                <div className="flex items-center gap-2.5">
+                  <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400">
+                    <GraduationCap className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-serif text-base sm:text-lg font-bold text-white">
+                    Education & Daily Facilities
+                  </h3>
+                </div>
+                <ul className="space-y-2">
+                  {property.nearbyEcosystem.educationAndConveniences.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-xs text-slate-300 leading-relaxed">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* SECTION 4: PROFESSIONAL BOOK YOUR SITE VISIT (NO CAB/PICKUP) */}
         <section
