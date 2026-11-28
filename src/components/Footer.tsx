@@ -138,12 +138,12 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
                 </div>
 
                 <a
-                  href="mailto:contact@ajarwalrealestategroup.com"
+                  href="mailto:ajarwalrealestategroup@gmail.com"
                   className="footer-contact-row flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/70 border border-slate-800 text-slate-300 hover:border-amber-400/50 transition"
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    <span className="truncate">contact@ajarwalrealestategroup.com</span>
+                    <span className="truncate">ajarwalrealestategroup@gmail.com</span>
                   </span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 </a>
