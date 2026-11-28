@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Search,
   MapPin,
@@ -35,31 +35,52 @@ export const Hero: React.FC<HeroProps> = ({
   onResetFilters,
   onSelectProperty
 }) => {
+  // Top 5 locations showcase (scoped by active category/area when filtered, otherwise top 5 featured)
   const featuredList = useMemo(() => {
     const filtered = PROPERTIES_DATA.filter((p) => {
       if (selectedCategory !== 'all' && p.category !== selectedCategory) return false;
       if (selectedSubCategory !== 'all' && p.subCategory !== selectedSubCategory) return false;
       return true;
     });
-    if (filtered.length > 0) return filtered;
-    return PROPERTIES_DATA.filter((p) => p.featured);
+    const list = filtered.length > 0 ? filtered : PROPERTIES_DATA.filter((p) => p.featured);
+    return list.slice(0, 5);
   }, [selectedCategory, selectedSubCategory]);
 
   const [slideIndex, setSlideIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     setSlideIndex(0);
   }, [selectedCategory, selectedSubCategory]);
 
   useEffect(() => {
-    if (featuredList.length <= 1) return;
-    const timer = setInterval(() => {
+    if (featuredList.length <= 1 || isPaused) return;
+    const timer = setTimeout(() => {
       setSlideIndex((prev) => (prev + 1) % featuredList.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [featuredList.length]);
+    }, 10000);
+    return () => clearTimeout(timer);
+  }, [slideIndex, featuredList.length, isPaused]);
 
-  const currentFeatured = featuredList[slideIndex] || PROPERTIES_DATA[0];
+  const goToPrev = () => {
+    setSlideIndex((prev) => (prev - 1 + featuredList.length) % featuredList.length);
+  };
+
+  const goToNext = () => {
+    setSlideIndex((prev) => (prev + 1) % featuredList.length);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || featuredList.length <= 1) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (diff > 45) goToNext();
+    if (diff < -45) goToPrev();
+    touchStartX.current = null;
+  };
 
   const scrollToListings = () => {
     const el = document.getElementById('properties');
@@ -125,122 +146,151 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
         </div>
 
-        {/* Wide Horizontal Featured Project Showcase Card */}
-        <div className="rounded-3xl overflow-hidden bg-slate-900 border border-amber-500/30 shadow-xl grid grid-cols-1 lg:grid-cols-12 group">
-          {/* Left: Clean Un-obstructed Showcase Poster */}
-          <div
-            onClick={() => onSelectProperty(currentFeatured)}
-            className="lg:col-span-7 relative h-[220px] sm:h-[290px] lg:h-[310px] overflow-hidden cursor-pointer bg-slate-950"
-          >
-            <img
-              src={currentFeatured.heroPoster || currentFeatured.images[0]}
-              alt={currentFeatured.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            />
-
-            {featuredList.length > 1 && (
-              <div className="absolute top-3.5 right-3.5 flex items-center gap-1.5">
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSlideIndex((prev) => (prev - 1 + featuredList.length) % featuredList.length);
-                  }}
-                  aria-label="Previous Featured Property"
-                  className="p-1.5 rounded-full bg-[#140c09]/80 hover:bg-amber-500 text-white hover:text-slate-950 border border-amber-500/30 transition cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSlideIndex((prev) => (prev + 1) % featuredList.length);
-                  }}
-                  aria-label="Next Featured Property"
-                  className="p-1.5 rounded-full bg-[#140c09]/80 hover:bg-amber-500 text-white hover:text-slate-950 border border-amber-500/30 transition cursor-pointer"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            )}
-          </div>
-
-          {/* Right: Structured Property Details Panel */}
-          <div className="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-4 bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800">
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
-                <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 uppercase tracking-wider">
-                  {currentFeatured.approvalStatus}
-                </span>
-                <span className="px-2.5 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700">
-                  {currentFeatured.areaSize} {currentFeatured.areaSizeUnit}
-                </span>
-              </div>
-
-              <h2
-                onClick={() => onSelectProperty(currentFeatured)}
-                className="font-serif text-lg sm:text-2xl font-bold text-white leading-snug cursor-pointer hover:text-amber-300 transition"
+        {/* Top 5 Locations Horizontal Sliding Showcase Card (Desktop & Mobile, 10s Auto-Slide) */}
+        <div
+          className="relative rounded-3xl overflow-hidden bg-slate-900 border border-amber-500/30 shadow-xl group"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          {/* Floating Left/Right Controls (Visible on Both Mobile & Desktop) */}
+          {featuredList.length > 1 && (
+            <div className="media-overlay-dark absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5">
+              <button
+                onClick={goToPrev}
+                aria-label="Previous Featured Location"
+                className="p-1.5 sm:p-2 rounded-full bg-[#140c09]/85 hover:bg-amber-500 text-white hover:text-slate-950 border border-amber-500/35 shadow-md transition cursor-pointer"
               >
-                {currentFeatured.title}
-              </h2>
-
-              <p className="text-xs text-slate-400 flex items-start gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
-                <span>{currentFeatured.subLocation}</span>
-              </p>
-
-              <div className="flex flex-wrap gap-2 text-[11px] text-slate-300 pt-1">
-                <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 font-semibold">
-                  {currentFeatured.roadWidth}
-                </span>
-                {currentFeatured.bankLoanAvailable && (
-                  <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 font-semibold">
-                    Up to {currentFeatured.bankLoanPercentage}% Loan
-                  </span>
-                )}
-              </div>
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                onClick={goToNext}
+                aria-label="Next Featured Location"
+                className="p-1.5 sm:p-2 rounded-full bg-[#140c09]/85 hover:bg-amber-500 text-white hover:text-slate-950 border border-amber-500/35 shadow-md transition cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
+          )}
 
-            <div className="space-y-3 pt-3 border-t border-slate-800">
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <span className="text-xl sm:text-2xl font-black text-amber-400 leading-none">
-                    {currentFeatured.priceDisplay}
-                  </span>
-                  <span className="block text-[11px] text-slate-400 mt-1 font-medium">
-                    {currentFeatured.pricePerUnit}
-                  </span>
-                </div>
-
-                <button
-                  onClick={() => onSelectProperty(currentFeatured)}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-[#df9b58] to-[#c86446] hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition cursor-pointer flex items-center gap-1.5 shrink-0"
+          {/* Sliding Flex Track */}
+          <div
+            className="flex transition-transform duration-700 ease-out"
+            style={{ transform: `translateX(-${slideIndex * 100}%)` }}
+          >
+            {featuredList.map((item) => (
+              <div
+                key={item.id}
+                className="w-full shrink-0 grid grid-cols-1 lg:grid-cols-12"
+              >
+                {/* Left: Clean Un-obstructed Full-Height Showcase Photo */}
+                <div
+                  onClick={() => onSelectProperty(item)}
+                  className="lg:col-span-7 relative h-[220px] sm:h-[290px] lg:h-full lg:min-h-[340px] overflow-hidden cursor-pointer bg-slate-950"
                 >
-                  <span>View Project</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-              </div>
-
-              {featuredList.length > 1 && (
-                <div className="flex items-center justify-between pt-1">
-                  <span className="text-[10px] text-slate-400 font-medium">
-                    Featured Project ({slideIndex + 1}/{featuredList.length})
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    {featuredList.map((item, idx) => (
-                      <button
-                        key={item.id}
-                        onClick={() => setSlideIndex(idx)}
-                        aria-label={`Show ${item.title}`}
-                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                          idx === slideIndex ? 'w-5 bg-amber-400' : 'w-1.5 bg-slate-700 hover:bg-slate-500'
-                        }`}
-                      />
-                    ))}
+                  <img
+                    src={item.heroPoster || item.images[0]}
+                    alt={item.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="media-overlay-dark absolute top-3.5 left-3.5">
+                    <span className="inline-block px-3 py-1 rounded-full bg-[#140c09]/85 border border-amber-500/35 text-[10px] font-bold uppercase tracking-wider text-amber-300 backdrop-blur-md">
+                      {item.location}
+                    </span>
                   </div>
                 </div>
-              )}
-            </div>
+
+                {/* Right: Structured Property Details Panel */}
+                <div className="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between gap-4 bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800">
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
+                      <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 uppercase tracking-wider">
+                        {item.approvalStatus}
+                      </span>
+                      <span className="px-2.5 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700 lg:mr-16">
+                        {item.areaSize} {item.areaSizeUnit}
+                      </span>
+                    </div>
+
+                    <h2
+                      onClick={() => onSelectProperty(item)}
+                      className="font-serif text-lg sm:text-2xl font-bold text-white leading-snug cursor-pointer hover:text-amber-300 transition"
+                    >
+                      {item.title}
+                    </h2>
+
+                    <p className="text-xs text-slate-400 flex items-start gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                      <span>{item.subLocation}</span>
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 text-[11px] text-slate-300 pt-1">
+                      <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 font-semibold">
+                        {item.roadWidth}
+                      </span>
+                      {item.bankLoanAvailable && (
+                        <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 font-semibold">
+                          Up to {item.bankLoanPercentage}% Loan
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 pt-3 border-t border-slate-800">
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <span className="text-xl sm:text-2xl font-black text-amber-400 leading-none">
+                          {item.priceDisplay}
+                        </span>
+                        <span className="block text-[11px] text-slate-400 mt-1 font-medium">
+                          {item.pricePerUnit}
+                        </span>
+                      </div>
+
+                      <button
+                        onClick={() => onSelectProperty(item)}
+                        className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-[#df9b58] to-[#c86446] hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition cursor-pointer flex items-center gap-1.5 shrink-0"
+                      >
+                        <span>View Project</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    {featuredList.length > 1 && (
+                      <div className="flex items-center justify-between pt-1">
+                        <span className="text-[10px] text-slate-400 font-medium">
+                          Top Locations ({slideIndex + 1}/{featuredList.length}) • Auto 10s
+                        </span>
+                        <div className="flex items-center gap-1.5">
+                          {featuredList.map((dotItem, idx) => (
+                            <button
+                              key={dotItem.id}
+                              onClick={() => setSlideIndex(idx)}
+                              aria-label={`Show ${dotItem.title}`}
+                              className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                                idx === slideIndex ? 'w-6 bg-amber-400' : 'w-2 bg-slate-700 hover:bg-slate-500'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
+
+          {/* 10-Second Slide Countdown Progress Bar */}
+          {featuredList.length > 1 && !isPaused && (
+            <div className="h-[3px] w-full bg-slate-800/60 overflow-hidden">
+              <div
+                key={`progress-${slideIndex}-${featuredList.length}`}
+                className="h-full bg-gradient-to-r from-[#e2b456] via-[#c89432] to-[#aa761d] animate-hero-progress"
+              />
+            </div>
+          )}
         </div>
       </div>
     </section>

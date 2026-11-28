@@ -1350,3 +1350,16 @@ input[type="range"] {
 .animate-pulse-ring {
   animation: pulse-ring 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
 }
+
+@keyframes hero-progress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-hero-progress {
+  animation: hero-progress 10s linear forwards;
+}
