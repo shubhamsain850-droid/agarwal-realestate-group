@@ -173,7 +173,7 @@ export const PROPERTIES_DATA: Property[] = [
     roadWidth: '60 ft & 40 ft Approach • 40 ft & 30 ft Internal',
     approvalStatus: 'JDA & RERA Approved',
     bankLoanAvailable: true,
-    bankLoanPercentage: 80,
+    bankLoanPercentage: 50,
     featured: true,
     googleMapsUrl: 'https://maps.app.goo.gl/fmdo4ffs1ZFVvCyKA',
     layoutMapPdf: '/maps/ds-enclave-balawala-plan.pdf',
@@ -201,48 +201,49 @@ export const PROPERTIES_DATA: Property[] = [
       }
     ],
     description:
-      'JDA & RERA Approved gated residential plotted township ("D.S. Enclave") situated at Village Hargun Ki Nangal urf Charanwala (Tehsil Sanganer, Zone-11), Diggi Road – Ring Road corridor near Balawala, Jaipur. Surrounded by established JDA townships (adjacent Shiv Habitat City & Vastu Enclave), featuring 100, 150 & 200+ Gaj residential plots, interlocking tile roads (40 ft & 30 ft internal), block boundaries, clear plot demarcation, underground water, light & electricity lines, solar road lights, landscaped park, kids play area, rainwater harvesting, CCTV & 24×7 gated security, and an on-site temple.',
+      'JDA & RERA Approved gated residential plotted township ("D.S. Enclave") situated at Village Hargun Ki Nangal urf Charanwala (Tehsil Sanganer, Zone-11), Diggi Road – Ring Road corridor near Balawala, Jaipur. Surrounded by established JDA townships (adjacent Shiv Habitat City & Vastu Enclave), featuring 100, 150 & 200+ Gaj residential plots, interlocking tile roads (40 ft & 30 ft internal), block boundaries, clear plot demarcation, underground sewerage line, underground water, light & electricity lines, solar road lights, landscaped park, kids play area, rainwater harvesting, CCTV & 24×7 gated security, up to 50% bank loan facility, and an on-site temple.',
     highlights: [
-      'JDA Approved (Zone-11 Scheme) & RERA Approved Residential Plots (100, 150, 200+ Gaj)',
-      'Gated Township with 24×7 Security, CCTV, Block Boundary & Plot Demarcation',
-      'Underground Water Line, Underground Electricity & Solar Road Street Lights',
-      'Interlocking Tiles Roads (40 ft & 30 ft), Landscaped Park, Kids Play Area & Temple'
+      'JDA Approved (Zone-11 Scheme) & RERA Approved Plots (100, 150, 200+ Gaj) • Up to 50% Bank Loan',
+      'Underground Sewerage Line, Underground Water, Light & Electricity Infrastructure',
+      'Gated Township with 24×7 Security, CCTV, Block Boundary, Plot Demarcation & Solar Lights',
+      'Interlocking Tiles Roads (40 ft & 30 ft), Landscaped Park, Kids Play Area & On-Site Temple'
     ],
     amenities: [
       'Gated Township & 24×7 Security',
       'Interlocking Tiles Road (40 ft & 30 ft)',
-      'Block Boundary & Plot Demarcation',
-      'Underground Light & Electricity',
+      'Underground Sewerage Line',
       'Underground Water Line',
+      'Underground Light & Electricity',
+      'Block Boundary & Plot Demarcation',
       'Solar Road Lights',
       'Landscaped Park & Kids Play Area',
       'Dedicated Temple & CCTV Cameras',
       'Rainwater Harvesting System'
     ],
     distanceMilestones: [
-      { label: 'Diggi Road & Ring Road', distance: 'Prime Corridor' },
-      { label: 'Balawala Market Belt', distance: 'Near Balawala' },
-      { label: 'Shiv Habitat City (JDA)', distance: 'Adjacent Scheme' },
-      { label: 'Sanganer Tehsil Zone-11', distance: 'JDA Zone-11' },
-      { label: 'Jaipur City Access', distance: 'Seamless Link' }
+      { label: 'Diggi–Malpura Road', distance: '~1–2 km' },
+      { label: 'Jaipur Ring Road', distance: '~2–3 km' },
+      { label: 'Sanganer Town & Stn.', distance: '~8–10 km' },
+      { label: 'Sitapura & Tonk Rd', distance: '~10–12 km' },
+      { label: 'Jaipur Intl. Airport', distance: '~12–13 km' }
     ],
     nearbyEcosystem: {
       localityAndCivic: [
         'Adjacent Established JDA Schemes: Shiv Habitat City & Vastu Enclave',
-        'Jaipur Ring Road Intersection (Smooth Link to Ajmer, Tonk & Agra Roads)',
-        'Muhana Mandi (Asia’s Largest Fruit & Vegetable Hub via Ring Road)',
-        'Sitapura Industrial Area & RIICO Institutional Corridor (~10–15 Min)',
-        'Sanganer Town, Railway Station & Jaipur Intl. Airport (~15–20 Min)'
+        'Diggi–Malpura Road Highway Access (~1–2 km) & Jaipur Ring Road (~2–3 km)',
+        'Muhana Mandi Hub (~8–10 km) & Sanganer Railway Station (~8–10 km)',
+        'Sitapura Industrial Area & RIICO Hub (~10–12 km)',
+        'Tonk Road (~10 km), Jaipur Intl. Airport (~12–13 km) & Mansarovar Metro (~14–15 km)'
       ],
       healthcare: [
         'Bagra Hospital (Balawala / Sanganer Vicinity)',
-        'Mahatma Gandhi Hospital (Sitapura Medical Belt)',
+        'Mahatma Gandhi Hospital (Sitapura Medical Belt, ~10–12 km)',
         'Narayana Multispeciality Hospital (Sanganer / Pratap Nagar)',
         'Apex Hospital & EHCC Hospital Corridor (Tonk Road)',
         'Fortis Escorts Hospital (Jagatpura / Malviya Nagar Link)'
       ],
       hospitalityAndLeisure: [
-        'Chokhi Dhani Ethnic Village Resort (Tonk Road ~10–15 Min)',
+        'Chokhi Dhani Ethnic Village Resort (Tonk Road, ~10–11 km)',
         'Dedicated On-Site Landscaped Park (796.13 Sq. Mtr.) & Kids Play Area',
         'Dedicated On-Site Gated Township Temple',
         'Pancholi Swimming Pool Guest House & Family Dining (Balawala)',
@@ -251,29 +252,29 @@ export const PROPERTIES_DATA: Property[] = [
       educationAndConveniences: [
         'Ashutosh International School, Sand Dunes Academy & Sine International',
         'Sadguru Institute of Professional Education (Balawala)',
-        'Poornima University & Sitapura / Pratap Nagar Coaching Hub',
-        'Underground Water Line, Underground Light & Electricity Lines',
-        '24×7 Security, CCTV Cameras, Solar Lights & Rainwater Harvesting'
+        'Poornima University & Sitapura / Pratap Nagar Coaching Hub (~10–12 km)',
+        'Underground Sewerage Line, Underground Water, Light & Electricity Lines',
+        '24×7 Security, CCTV Cameras, Solar Road Lights & Rainwater Harvesting'
       ]
     },
     investorGrowthDrivers: [
       {
         title: 'Jaipur Ring Road & Diggi Road Node',
-        metric: 'Multi-Highway Access',
+        metric: '~2–3 km to Ring Rd',
         detail:
-          'Positioned along Diggi–Malpura Road right near the Jaipur Ring Road, linking Sitapura, Tonk Road, Ajmer Road, and Agra Road seamlessly.'
+          'Located ~1–2 km off Diggi–Malpura Road and ~2–3 km from the Jaipur Ring Road, linking Sitapura (~10–12 km), Tonk Road, Ajmer Road, and Agra Road seamlessly.'
       },
       {
         title: 'Established JDA Township Cluster',
         metric: 'JDA Zone-11 Belt',
         detail:
-          'Flanked by JDA-approved townships like Shiv Habitat City & Vastu Enclave in Hargun Ki Nangal (Sanganer), driving organic end-user home construction.'
+          'Flanked by JDA-approved townships like Shiv Habitat City & Vastu Enclave in Hargun Ki Nangal (Sanganer), ~12–13 km from Jaipur Airport.'
       },
       {
-        title: 'JDA + RERA Safety with 80% Loan',
+        title: 'JDA + RERA Safety with 50% Loan',
         metric: '₹37,900 / Gaj',
         detail:
-          'Full JDA & RERA compliance, underground utilities, and up to 80% SBI/HDFC financing offer lower entry rates than inner Tonk Road or Mansarovar.'
+          'Full JDA & RERA compliance, underground sewerage/water/power utilities, and up to 50% bank loan facility offer strong value below inner Tonk Road & Mansarovar rates.'
       }
     ],
     readyToRegistry: true

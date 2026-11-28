@@ -70,7 +70,7 @@ export const MarketGuide: React.FC = () => {
               <span>Verified Titles & Bank Loans</span>
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Choose JDA & RERA approved residential plots in DS Enclave (80% loan) or registry-ready Weekend Farms in Hirapura (70% loan) with full transparency.
+              Choose JDA & RERA approved residential plots in DS Enclave (up to 50% loan) or registry-ready Weekend Farms in Hirapura (up to 70% loan) with full transparency.
             </p>
           </div>
         </div>

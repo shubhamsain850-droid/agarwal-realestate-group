@@ -292,23 +292,23 @@ export const FLAGSHIP_BLOGS: BlogArticle[] = [
           'Unlike unorganized outer colonies, this belt hosts clustered JDA-approved townships (including DS Enclave alongside Shiv Habitat City and Vastu Enclave), creating an immediate habitable residential neighborhood with wide paved roads, solar lighting, parks, and underground utilities.'
         ],
         bullets: [
-          'Jaipur Ring Road Intersection: Seamless link toward Ajmer Road, Tonk Road & Agra Road',
-          'Jaipur International Airport & Sanganer Railway Station within ~15–20 minutes',
-          'Sitapura Industrial Area, Poornima University & Pratap Nagar coaching hub nearby',
-          'Muhana Mandi & Chokhi Dhani Resort within short commuting radius'
+          'Diggi–Malpura Road (~1–2 km) & Jaipur Ring Road (~2–3 km) linking Ajmer, Tonk & Agra Roads',
+          'Jaipur International Airport (~12–13 km) & Sanganer Town / Railway Station (~8–10 km)',
+          'Sitapura Industrial Area & Poornima University (~10–12 km)',
+          'Muhana Mandi (~8–10 km), Chokhi Dhani Resort (~10–11 km) & Mansarovar Metro (~14–15 km)'
         ]
       },
       {
         heading: '2. Price Comparison: Balawala – Diggi Road vs. Other South Jaipur Belts',
         paragraphs: [
-          'For buyers seeking 100, 150, or 200 Gaj JDA-approved residential plots eligible for 80% home loans, Diggi Road near Balawala offers clear value compared to densely priced Pratap Nagar or Tonk Road stretches while preserving high appreciation velocity.'
+          'For buyers seeking 100, 150, or 200 Gaj JDA-approved residential plots eligible for up to 50% bank loan assistance, Diggi Road near Balawala offers clear value compared to densely priced Pratap Nagar or Tonk Road stretches while preserving high appreciation velocity.'
         ]
       }
     ],
     comparisonTable: {
       headers: ['South Jaipur Micro-Market', 'Typical Approval', 'Indicative Rate (Per Gaj)', 'Key Demand Driver'],
       rows: [
-        ['DS Enclave (Diggi Rd, Balawala)', 'JDA Zone-11 + RERA', '₹37,900 / Gaj', 'Gated Township, Underground Utilities & Ring Road'],
+        ['DS Enclave (Diggi Rd, Balawala)', 'JDA Zone-11 + RERA', '₹37,900 / Gaj', 'Gated Township, Underground Sewerage/Utilities & Ring Road'],
         ['Tonk Road / Sitapura Inner', 'JDA Urban Sectors', '₹48,000 – ₹75,000+ / Gaj', 'Commercial, Hospital & Airport Corridor'],
         ['Pratap Nagar / Sanganer Main', 'JDA / RHB Sectors', '₹55,000 – ₹85,000+ / Gaj', 'Established Coaching & Residential Density'],
         ['Outer Diggi–Phagi Highway', 'Mixed / Early Stage', '₹19,000 – ₹26,000 / Gaj', 'Long-Horizon Speculative Land Banking']
@@ -318,12 +318,12 @@ export const FLAGSHIP_BLOGS: BlogArticle[] = [
       {
         question: 'Are JDA and RERA approved plots on Diggi Road near Balawala eligible for bank loans?',
         answer:
-          'Yes. Gated townships with clear JDA Zone-11 approval and RERA registration such as DS Enclave clear eligibility for up to 80% plot and home loans from SBI, HDFC, ICICI, and leading housing finance institutions.'
+          'Yes. Gated townships with clear JDA Zone-11 approval and RERA registration such as DS Enclave offer up to 50% bank loan support alongside transparent documentation.'
       },
       {
         question: 'What infrastructure & daily facilities exist near DS Enclave Balawala?',
         answer:
-          'Inside the township buyers get 40 ft & 30 ft interlocking tiles roads, underground water and electricity, solar lights, park, kids play area, CCTV, and temple, alongside nearby Bagra Hospital, Mahatma Gandhi Hospital, Narayana Hospital, Ashutosh International School, and Poornima University.'
+          'Inside the township buyers get 40 ft & 30 ft interlocking tiles roads, underground sewerage line, underground water and electricity, solar lights, park, kids play area, CCTV, and temple, alongside nearby Bagra Hospital, Mahatma Gandhi Hospital (~10–12 km), Narayana Hospital, Ashutosh International School, and Poornima University.'
       }
     ],
     relatedPropertyId: 'prop-plot-balawala-ds-enclave'
@@ -340,29 +340,30 @@ export const FLAGSHIP_BLOGS: BlogArticle[] = [
     targetKeywords: [
       '100 150 200 gaj plot Diggi Road Jaipur',
       'JDA and RERA approved gated township Jaipur',
+      'Underground sewerage JDA plots Diggi Road',
       'Hargun ki Nangal Charanwala Sanganer plots',
       'Plots near Bagra Hospital Mahatma Gandhi Hospital Jaipur'
     ],
     coverImage: '/properties/ds-enclave-balawala/site-3-plots-curbstone.jpg',
     summary:
-      'Choosing the right plot size and verifying physical township infrastructure — underground electricity, rainwater harvesting, JDA proposal plans, and surrounding hospitals & schools — protects both lifestyle comfort and resale liquidity.',
+      'Choosing the right plot size and verifying physical township infrastructure — underground sewerage, water & electricity lines, rainwater harvesting, JDA proposal plans, and surrounding hospitals & schools — protects both lifestyle comfort and resale liquidity.',
     sections: [
       {
         heading: '1. Picking Between 100, 150 & 200 Gaj Plot Sizes',
         paragraphs: [
           'In South Jaipur’s JDA-approved gated colonies like DS Enclave (Village Hargun Ki Nangal urf Charanwala), residential plot configurations span from compact 100 Gaj layouts up to spacious 150 and 200+ Gaj corner or park-facing plots.',
-          'A 100 Gaj plot is ideal for a smart 2–3 BHK duplex family home or affordable long-term asset, whereas 150–200+ Gaj units accommodate larger stilt parking, lawn setbacks, and higher multi-generational rental yield.'
+          'A 100 Gaj plot is ideal for a smart 2–3 BHK duplex family home or affordable long-term asset (with up to 50% bank loan support), whereas 150–200+ Gaj units accommodate larger stilt parking, lawn setbacks, and higher multi-generational rental yield.'
         ]
       },
       {
         heading: '2. Checklist: Physical Features Visible on Site vs. Brochure Promises',
         paragraphs: [
-          'Always inspect on-ground development before finalizing a plot. Key trust markers include laid interlocking tiles roads (30 ft & 40 ft internal), solar street light poles, perimeter block boundaries, clear plot demarcation stones, underground water & power provisioning, landscaped parks, and verifiable JDA Zone-11 layout maps.'
+          'Always inspect on-ground development before finalizing a plot. Key trust markers include laid interlocking tiles roads (30 ft & 40 ft internal), solar street light poles, perimeter block boundaries, clear plot demarcation stones, underground sewerage, underground water & power provisioning, landscaped parks, and verifiable JDA Zone-11 layout maps.'
         ],
         bullets: [
-          'Healthcare Access: Bagra Hospital, Mahatma Gandhi Hospital (Sitapura), Narayana Multispeciality & Apex/EHCC corridor',
-          'Schools & Higher Education: Ashutosh International, Sand Dunes Academy, Sine International & Poornima University',
-          'Hospitality & Lifestyle: Chokhi Dhani Resort (~10–15 min), on-site park, kids play area & gated township temple'
+          'Healthcare Access: Bagra Hospital, Mahatma Gandhi Hospital (Sitapura ~10–12 km), Narayana Multispeciality & Apex/EHCC corridor',
+          'Schools & Higher Education: Ashutosh International, Sand Dunes Academy, Sine International & Poornima University (~10–12 km)',
+          'Hospitality & Lifestyle: Chokhi Dhani Resort (~10–11 km), Jaipur Airport (~12–13 km), on-site park, kids play area & gated township temple'
         ]
       }
     ],
