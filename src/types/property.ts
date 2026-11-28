@@ -25,7 +25,13 @@ export interface Property {
   areaSizeUnit: string; // "Gaj" or "Sq. Yd." or "Bigha"
   facing: 'East' | 'North' | 'North-East' | 'West' | 'Corner';
   roadWidth: string; // e.g. "40 ft road", "60 ft sector road"
-  approvalStatus: 'JDA Approved' | 'JDA 90A Approved' | 'Society Patta' | 'RERA Registered' | 'Agriculture (Registry)';
+  approvalStatus:
+    | 'JDA Approved'
+    | 'JDA & RERA Approved'
+    | 'JDA 90A Approved'
+    | 'Society Patta'
+    | 'RERA Registered'
+    | 'Agriculture (Registry)';
   reraId?: string;
   bankLoanAvailable: boolean;
   bankLoanPercentage: number; // e.g. 80
@@ -34,9 +40,11 @@ export interface Property {
   cardCover?: string;
   detailBanner?: string;
   images: string[];
+  photoLabels?: string[];
   videos?: { title: string; duration?: string; url?: string }[];
   googleMapsUrl?: string;
   layoutMapPdf?: string;
+  mapDescription?: string;
   description: string;
   highlights: string[];
   amenities: string[];

@@ -35,17 +35,6 @@ interface PropertyDetailPageProps {
   onBack: () => void;
 }
 
-const PHOTO_LABELS = [
-  'Main Entrance Gate & Site Approach',
-  'Stacked Paver Blocks & Demarcated Plots',
-  'Wide Interlocking Paver Road Construction',
-  'Farmhouse Plots & Perimeter Boundary Wall',
-  'Internal Road Network & Curbstones',
-  'Green Belt Tree Plantation & Roads',
-  'Electricity Poles & Boundary Infrastructure',
-  'Finished Interlocking Road Toward Entrance Gate'
-];
-
 export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property, onBack }) => {
   const [activeMediaTab, setActiveMediaTab] = useState<'photos' | 'videos'>('photos');
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -163,8 +152,12 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
             </div>
             <div className="bg-[#140c09]/85 backdrop-blur-md border border-amber-500/30 rounded-2xl p-3">
               <div className="text-[10px] uppercase tracking-wider text-slate-400">Road Network</div>
-              <div className="text-sm sm:text-base font-extrabold text-white mt-0.5">100 ft Main Road</div>
-              <div className="text-[10px] text-slate-300">60 ft & 40 ft Internal</div>
+              <div className="text-sm sm:text-base font-extrabold text-white mt-0.5">
+                {property.roadWidth.split('•')[0].trim()}
+              </div>
+              <div className="text-[10px] text-slate-300">
+                {property.roadWidth.includes('•') ? property.roadWidth.split('•')[1].trim() : 'Wide Paved Roads'}
+              </div>
             </div>
             <div className="bg-[#140c09]/85 backdrop-blur-md border border-amber-500/30 rounded-2xl p-3">
               <div className="text-[10px] uppercase tracking-wider text-slate-400">Bank Finance</div>
@@ -231,7 +224,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
                   />
                   <div className="media-overlay-dark absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-[#140c09]/85 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-amber-500/25">
                     <span className="text-xs font-bold text-amber-200">
-                      {PHOTO_LABELS[selectedImageIndex] || `Site View ${selectedImageIndex + 1}`}
+                      {property.photoLabels?.[selectedImageIndex] || `Site View ${selectedImageIndex + 1}`}
                     </span>
                     <span className="text-[11px] font-semibold text-slate-400">
                       {selectedImageIndex + 1} / {property.images.length}
@@ -414,7 +407,8 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
               </h3>
 
               <p className="text-xs text-slate-400 leading-relaxed">
-                Inspect exact plot dimensions (Blocks F-1 to F-24: 270.87 Sq. Yd. to 1,576.25 Sq. Yd.), 100 ft main road frontage, internal 60 ft / 40 ft roads, parks, and navigate straight to the project site.
+                {property.mapDescription ||
+                  'Inspect official plot demarcations, road network, parks, and navigate straight to the project site.'}
               </p>
 
               <div className="space-y-3 pt-1">
@@ -457,7 +451,9 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
                 </div>
                 <div className="py-2.5 flex justify-between">
                   <span className="text-slate-400">Plot Range</span>
-                  <span className="font-bold text-white">300 – 3,000 Sq. Yds. (Gaj)</span>
+                  <span className="font-bold text-white">
+                    {property.areaSize} {property.areaSizeUnit}
+                  </span>
                 </div>
                 <div className="py-2.5 flex justify-between">
                   <span className="text-slate-400">Legal Status</span>

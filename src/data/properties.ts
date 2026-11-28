@@ -37,6 +37,18 @@ export const PROPERTIES_DATA: Property[] = [
       '/properties/weekend-farms-hirapura/site-7-poles-wall.jpg',
       '/properties/weekend-farms-hirapura/site-8-development.jpg'
     ],
+    photoLabels: [
+      'Main Entrance Gate & Site Approach',
+      'Stacked Paver Blocks & Demarcated Plots',
+      'Wide Interlocking Paver Road Construction',
+      'Farmhouse Plots & Perimeter Boundary Wall',
+      'Internal Road Network & Curbstones',
+      'Green Belt Tree Plantation & Roads',
+      'Electricity Poles & Boundary Infrastructure',
+      'Finished Interlocking Road Toward Entrance Gate'
+    ],
+    mapDescription:
+      'Inspect exact plot dimensions (Blocks F-1 to F-24: 270.87 Sq. Yd. to 1,576.25 Sq. Yd.), 100 ft main road frontage, internal 60 ft / 40 ft roads, parks, and navigate straight to the project site.',
     videos: [
       {
         title: 'Weekend Farms — Full Site Walkthrough Video',
@@ -90,6 +102,80 @@ export const PROPERTIES_DATA: Property[] = [
       { label: 'Jaipur Ring Road', distance: '17 km' },
       { label: '200 ft Ajmer Road', distance: '24 km' },
       { label: 'Jaipur Intl. Airport', distance: '27 km' }
+    ],
+    readyToRegistry: true
+  },
+  {
+    id: 'prop-plot-balawala-ds-enclave',
+    city: 'Jaipur',
+    title: 'DS Enclave — JDA & RERA Approved Residential Plots',
+    category: 'plot',
+    categoryLabel: 'JDA Residential Plots',
+    subCategory: 'Diggi Road (Balawala / Ring Road)',
+    location: 'Diggi Road, Near Balawala',
+    subLocation: 'Hargun Ki Nangal urf Charanwala, Diggi Road (Ring Road), Near Balawala, Sanganer, Jaipur',
+    pincode: 'Jaipur',
+    price: 3790000,
+    priceDisplay: '₹37.90 Lakh+',
+    pricePerUnit: '₹37,900 / Gaj',
+    areaSize: 100,
+    areaSizeUnit: '– 200+ Gaj',
+    facing: 'East',
+    roadWidth: '60 ft & 40 ft Approach • 40 ft & 30 ft Internal',
+    approvalStatus: 'JDA & RERA Approved',
+    bankLoanAvailable: true,
+    bankLoanPercentage: 80,
+    featured: true,
+    googleMapsUrl: 'https://maps.app.goo.gl/fmdo4ffs1ZFVvCyKA',
+    layoutMapPdf: '/maps/ds-enclave-balawala-plan.pdf',
+    mapDescription:
+      'Inspect official JDA Zone-11 proposal plan for D.S. Enclave (Plots 01 to 68, Village Hargun Ki Nangal urf Charanwala, Sanganer), 60 ft / 40 ft / 30 ft road network, Park (796.13 Sq. Mtr.), and open Google Maps pin.',
+    images: [
+      '/properties/ds-enclave-balawala/site-1-entrance-gate.jpg',
+      '/properties/ds-enclave-balawala/site-2-interlock-road.jpg',
+      '/properties/ds-enclave-balawala/site-3-plots-curbstone.jpg',
+      '/properties/ds-enclave-balawala/site-4-gate-approach.jpg',
+      '/properties/ds-enclave-balawala/site-5-temple-construction.jpg'
+    ],
+    photoLabels: [
+      'DS Enclave Gated Township Main Entrance & Solar Street Light',
+      'Wide Interlocking Tiles Road & Solar Street Lights',
+      'Demarcated Residential Plots, Block Boundary & Curbstones',
+      'Gated Entry Approach, Boundary Wall & Electricity Connection',
+      'Dedicated On-Site Temple Construction Inside Township'
+    ],
+    videos: [
+      {
+        title: 'DS Enclave — Township Development & Gate Walkthrough (Shorts)',
+        duration: 'Site Short',
+        url: 'https://youtube.com/shorts/1VVDn2l-4c0?feature=share'
+      }
+    ],
+    description:
+      'JDA & RERA Approved gated residential plotted township ("D.S. Enclave") situated at Village Hargun Ki Nangal urf Charanwala (Tehsil Sanganer, Zone-11), Diggi Road – Ring Road corridor near Balawala, Jaipur. Surrounded by established JDA townships (adjacent Shiv Habitat City & Vastu Enclave), featuring 100, 150 & 200+ Gaj residential plots, interlocking tile roads (40 ft & 30 ft internal), block boundaries, clear plot demarcation, underground water, light & electricity lines, solar road lights, landscaped park, kids play area, rainwater harvesting, CCTV & 24×7 gated security, and an on-site temple.',
+    highlights: [
+      'JDA Approved (Zone-11 Scheme) & RERA Approved Residential Plots (100, 150, 200+ Gaj)',
+      'Gated Township with 24×7 Security, CCTV, Block Boundary & Plot Demarcation',
+      'Underground Water Line, Underground Electricity & Solar Road Street Lights',
+      'Interlocking Tiles Roads (40 ft & 30 ft), Landscaped Park, Kids Play Area & Temple'
+    ],
+    amenities: [
+      'Gated Township & 24×7 Security',
+      'Interlocking Tiles Road (40 ft & 30 ft)',
+      'Block Boundary & Plot Demarcation',
+      'Underground Light & Electricity',
+      'Underground Water Line',
+      'Solar Road Lights',
+      'Landscaped Park & Kids Play Area',
+      'Dedicated Temple & CCTV Cameras',
+      'Rainwater Harvesting System'
+    ],
+    distanceMilestones: [
+      { label: 'Diggi Road & Ring Road', distance: 'Prime Corridor' },
+      { label: 'Balawala Market Belt', distance: 'Near Balawala' },
+      { label: 'Shiv Habitat City (JDA)', distance: 'Adjacent Scheme' },
+      { label: 'Sanganer Tehsil Zone-11', distance: 'JDA Zone-11' },
+      { label: 'Jaipur City Access', distance: 'Seamless Link' }
     ],
     readyToRegistry: true
   }
