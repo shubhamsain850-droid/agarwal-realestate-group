@@ -1,13 +1,22 @@
 import React from 'react';
 import { Phone, MapPin, Mail, ShieldCheck, Clock, ArrowUpRight } from 'lucide-react';
-import type { PropertyCategory } from '../types/property';
+import type { ProjectCity, PropertyCategory } from '../types/property';
+import { PROPERTIES_DATA } from '../data/properties';
 import { GoogleMapsButton } from './GoogleMapsButton';
+import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164 } from '../data/contact';
 
 interface FooterProps {
+  activeCity: ProjectCity;
   onSelectCategory: (cat: PropertyCategory | 'all') => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
+export const Footer: React.FC<FooterProps> = ({ activeCity, onSelectCategory }) => {
+  const cityProperties = PROPERTIES_DATA.filter((property) => property.city === activeCity);
+  const categories = Array.from(
+    new Map(cityProperties.map((property) => [property.category, property.categoryLabel])).entries()
+  );
+  const coverageAreas = Array.from(new Set(cityProperties.map((property) => property.subCategory || property.location)));
+
   return (
     <footer className="bg-slate-950 text-slate-300 border-t-2 border-amber-500/30 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 sm:pb-20">
@@ -27,8 +36,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
             </div>
 
             <p className="text-slate-400 leading-relaxed text-xs">
-              Ajarwal Real Estate Group — Trusted property advisory for Jaipur's Ajmer Road, Mahindra SEZ, and Hirapura corridor.
-              Verified farmhouse estates, plotted land, and transparent registry & loan support.
+              Ajarwal Real Estate Group — Property advisory for Jaipur and Mumbai. Active projects and area details are shown city by city.
             </p>
 
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-400 font-semibold">
@@ -41,36 +49,15 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
           <div className="lg:col-span-2">
             <h4 className="font-bold text-white text-sm mb-3 uppercase tracking-wider">Property Categories</h4>
             <ul className="space-y-2">
-              <li>
-                <button onClick={() => onSelectCategory('farmhouse')} className="text-left block w-full hover:text-amber-400 transition cursor-pointer">
-                  Weekend Farmhouses (Hirapura / SEZ)
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('plot')} className="text-left block w-full hover:text-amber-400 transition cursor-pointer">
-                  Plots (Upcoming)
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('villa')} className="text-left block w-full hover:text-amber-400 transition cursor-pointer">
-                  Luxury Villas (Upcoming)
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('commercial')} className="text-left block w-full hover:text-amber-400 transition cursor-pointer">
-                  Commercial Plots (Upcoming)
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('land')} className="text-left block w-full hover:text-amber-400 transition cursor-pointer">
-                  90A (Upcoming)
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onSelectCategory('hotel-resort')} className="text-left block w-full hover:text-amber-400 transition cursor-pointer">
-                  Hotel & Resort (Upcoming)
-                </button>
-              </li>
+              {categories.length > 0 ? categories.map(([category, label]) => (
+                <li key={category}>
+                  <button onClick={() => onSelectCategory(category)} className="text-left block w-full hover:text-amber-400 transition cursor-pointer">
+                    {label}
+                  </button>
+                </li>
+              )) : (
+                <li className="text-slate-500 leading-5">No live {activeCity} categories yet.</li>
+              )}
             </ul>
           </div>
 
@@ -78,30 +65,14 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
           <div className="lg:col-span-3">
             <h4 className="font-bold text-white text-sm mb-3 uppercase tracking-wider">Coverage Areas</h4>
             <ul className="space-y-2 text-slate-400">
-              <li className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>Hirapura (Near Mahindra SEZ)</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>Ajay Rajpura – Hirapura Belt</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>Mahindra World City Corridor</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>Diggi – Renwal Road Stretch</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>Muhana & Jaipur Ring Road</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>Ajmer Road (NH-48) Corridor</span>
-              </li>
+              {coverageAreas.length > 0 ? coverageAreas.map((area) => (
+                <li key={area} className="flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>{area}</span>
+                </li>
+              )) : (
+                <li className="text-slate-500 leading-5">{activeCity} project areas will appear here as listings go live.</li>
+              )}
             </ul>
           </div>
 
@@ -133,7 +104,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
                 <div className="footer-contact-row flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/70 border border-slate-800 text-slate-300">
                   <span className="flex items-center gap-2">
                     <Phone className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    <span>Helpline: <strong className="text-white">+91 98290 XXXXX</strong></span>
+                    <span>Helpline: <strong className="text-white"><a href={`tel:${CONTACT_PHONE_E164}`} className="hover:text-amber-200 transition">{CONTACT_PHONE_DISPLAY}</a></strong></span>
                   </span>
                 </div>
 
@@ -156,6 +127,12 @@ export const Footer: React.FC<FooterProps> = ({ onSelectCategory }) => {
             </div>
           </div>
         </div>
+
+        <nav aria-label="Company information" className="mt-8 pt-5 border-t border-slate-800 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-400">
+          <a href="/about" className="hover:text-amber-300 transition">About Us</a>
+          <a href="/privacy-policy" className="hover:text-amber-300 transition">Privacy Policy</a>
+          <a href="/contact" className="hover:text-amber-300 transition">Contact Us</a>
+        </nav>
 
         {/* Bottom Disclaimer */}
         <div className="mt-10 pt-6 border-t border-slate-800 text-center text-slate-500 space-y-2 text-[11px] max-w-4xl mx-auto px-2 sm:px-28">

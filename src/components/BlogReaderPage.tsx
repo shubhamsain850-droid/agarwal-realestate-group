@@ -12,6 +12,7 @@ import {
 import type { BlogArticle } from '../data/blogs';
 import type { Property } from '../types/property';
 import { PROPERTIES_DATA } from '../data/properties';
+import { createWhatsAppUrl } from '../data/contact';
 
 interface BlogReaderPageProps {
   article: BlogArticle;
@@ -104,13 +105,16 @@ export const BlogReaderPage: React.FC<BlogReaderPageProps> = ({
             {article.subtitle}
           </p>
 
-          <div className="rounded-3xl overflow-hidden border border-amber-500/25 aspect-[16/9] bg-slate-900 shadow-2xl">
+          <figure className="rounded-3xl overflow-hidden border border-amber-500/25 aspect-[16/9] bg-slate-900 shadow-2xl relative">
             <img
               src={article.coverImage}
-              alt={article.title}
+              alt={article.coverImageAlt}
               className="w-full h-full object-cover"
             />
-          </div>
+            <figcaption className="absolute bottom-3 right-3 rounded-full bg-slate-950/75 px-3 py-1.5 text-[10px] text-slate-200 backdrop-blur-sm">
+              Photo: {article.coverImageCredit}
+            </figcaption>
+          </figure>
         </header>
 
         {/* Executive Summary Box */}
@@ -241,9 +245,7 @@ export const BlogReaderPage: React.FC<BlogReaderPageProps> = ({
                 Explore Full Project ➔
               </button>
               <a
-                href={`https://wa.me/919829000000?text=${encodeURIComponent(
-                  `Hello Ajarwal Real Estate Group! I just read "${article.title}" and want details on ${relatedProperty.title}.`
-                )}`}
+                href={createWhatsAppUrl(`Hello Ajarwal Real Estate Group! I just read "${article.title}" and want details on ${relatedProperty.title}.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-3 rounded-xl bg-slate-900 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-1.5"

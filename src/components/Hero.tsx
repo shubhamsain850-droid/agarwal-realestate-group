@@ -7,10 +7,11 @@ import {
   ChevronDown,
   ArrowUpRight
 } from 'lucide-react';
-import type { Property, PropertyCategory } from '../types/property';
+import type { ProjectCity, Property, PropertyCategory } from '../types/property';
 import { PROPERTIES_DATA } from '../data/properties';
 
 interface HeroProps {
+  activeCity: ProjectCity;
   searchQuery: string;
   onSearchChange: (query: string) => void;
   selectedCategory: PropertyCategory | 'all';
@@ -24,6 +25,7 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({
+  activeCity,
   searchQuery,
   onSearchChange,
   selectedCategory,
@@ -35,16 +37,21 @@ export const Hero: React.FC<HeroProps> = ({
   onResetFilters,
   onSelectProperty
 }) => {
-  // Top 5 locations showcase (scoped by active category/area when filtered, otherwise top 5 featured)
+  const cityProperties = useMemo(
+    () => PROPERTIES_DATA.filter((property) => property.city === activeCity),
+    [activeCity]
+  );
+
+  // Keep the featured carousel and its fallback inside the selected city.
   const featuredList = useMemo(() => {
-    const filtered = PROPERTIES_DATA.filter((p) => {
+    const filtered = cityProperties.filter((p) => {
       if (selectedCategory !== 'all' && p.category !== selectedCategory) return false;
       if (selectedSubCategory !== 'all' && p.subCategory !== selectedSubCategory) return false;
       return true;
     });
-    const list = filtered.length > 0 ? filtered : PROPERTIES_DATA.filter((p) => p.featured);
+    const list = filtered.length > 0 ? filtered : cityProperties.filter((p) => p.featured);
     return list.slice(0, 5);
-  }, [selectedCategory, selectedSubCategory]);
+  }, [activeCity, cityProperties, selectedCategory, selectedSubCategory]);
 
   const [slideIndex, setSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -52,7 +59,7 @@ export const Hero: React.FC<HeroProps> = ({
 
   useEffect(() => {
     setSlideIndex(0);
-  }, [selectedCategory, selectedSubCategory]);
+  }, [activeCity, selectedCategory, selectedSubCategory]);
 
   useEffect(() => {
     if (featuredList.length <= 1 || isPaused) return;
@@ -95,7 +102,7 @@ export const Hero: React.FC<HeroProps> = ({
           <div className="flex items-center justify-between">
             <h1 className="font-sans text-xs sm:text-sm font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
               <MapPin className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Search Property by Area</span>
+              <span>Search {activeCity} Property by Area</span>
             </h1>
             {(selectedCategory !== 'all' || selectedSubCategory !== 'all' || selectedLocation !== 'all' || searchQuery) && (
               <button
@@ -114,7 +121,7 @@ export const Hero: React.FC<HeroProps> = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search available property by area..."
+                placeholder={`Search ${activeCity} properties by area...`}
                 className="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-10 pr-3 py-2.5 text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-500 transition"
               />
             </div>
@@ -124,9 +131,10 @@ export const Hero: React.FC<HeroProps> = ({
               <select
                 value={selectedLocation}
                 onChange={(e) => onLocationChange(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-10 pr-9 py-2.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-amber-500 transition cursor-pointer appearance-none"
+                disabled={availableSubCategories.length === 0}
+                className="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-10 pr-9 py-2.5 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-amber-500 transition cursor-pointer appearance-none disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <option value="all">Select Area</option>
+                <option value="all">{availableSubCategories.length ? 'Select Area' : 'No active areas yet'}</option>
                 {availableSubCategories.map((sub) => (
                   <option key={sub.name} value={sub.name.split(' ')[0]}>
                     {sub.name}
@@ -147,7 +155,7 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* Top 5 Locations Horizontal Sliding Showcase Card (Desktop & Mobile, 10s Auto-Slide) */}
-        <div
+        {featuredList.length > 0 ? <div
           className="relative rounded-3xl overflow-hidden bg-slate-900 border border-amber-500/30 shadow-xl group"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
@@ -174,6 +182,10 @@ export const Hero: React.FC<HeroProps> = ({
                     alt={item.title}
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
+
+                  <div className="absolute top-3.5 left-3.5 z-10 rounded-full border border-amber-300/70 bg-slate-950/80 p-1 shadow-lg shadow-slate-950/30 backdrop-blur-md">
+                    <img src="/logo-emblem-sandstone.jpg" alt="Ajarwal emblem" className="h-9 w-9 rounded-full border border-amber-300/70 object-cover" />
+                  </div>
 
                   {featuredList.length > 1 && (
                     <div className="media-overlay-dark absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5">
@@ -291,7 +303,18 @@ export const Hero: React.FC<HeroProps> = ({
               />
             </div>
           )}
-        </div>
+        </div> : (
+          <div className="relative overflow-hidden rounded-3xl border border-amber-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/30 px-6 py-10 sm:px-10 sm:py-14 text-center shadow-xl">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-500/10 text-amber-300 shadow-inner">
+              <MapPin className="h-7 w-7" />
+            </div>
+            <p className="text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.22em] text-amber-400">Ajarwal city portfolio</p>
+            <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-bold text-white">{activeCity} properties are coming soon</h2>
+            <p className="mx-auto mt-3 max-w-xl text-xs sm:text-sm leading-6 text-slate-300">
+              We are preparing verified {activeCity} projects. Live properties and their local areas will appear here as soon as they are added.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import type { Property } from '../types/property';
 import { GoogleMapsButton } from './GoogleMapsButton';
+import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, createWhatsAppUrl } from '../data/contact';
 
 const getYouTubeVideoId = (url?: string): string | null => {
   if (!url) return null;
@@ -101,7 +102,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
     const text =
       customText ||
       `Hello Ajarwal Real Estate Group! I would like complete details, layout map, and site visit booking for "${property.title}" (${property.priceDisplay} | ${property.pricePerUnit}, ${property.subLocation}).`;
-    return `https://wa.me/919829000000?text=${encodeURIComponent(text)}`;
+    return createWhatsAppUrl(text);
   };
 
   const scrollToVisitForm = () => {
@@ -150,6 +151,10 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#120906] via-[#120906]/65 to-black/35" />
+
+        <div className="absolute top-5 right-4 sm:right-8 z-10 rounded-full border border-amber-300/70 bg-slate-950/80 p-1 shadow-xl backdrop-blur-md">
+          <img src="/logo-emblem-sandstone.jpg" alt="Ajarwal emblem" className="h-10 w-10 rounded-full border border-amber-300/70 object-cover" />
+        </div>
 
         <div className="media-overlay-dark relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pb-12">
           <div className="flex flex-wrap items-center gap-2 mb-3">
@@ -704,7 +709,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
               <div className="pt-1 flex flex-wrap items-center gap-3 text-xs text-slate-300">
                 <span className="flex items-center gap-1.5">
                   <Phone className="w-3.5 h-3.5 text-amber-400" />
-                  +91 98290 XXXXX
+                  <a href={`tel:${CONTACT_PHONE_E164}`} className="hover:text-amber-200 transition">{CONTACT_PHONE_DISPLAY}</a>
                 </span>
                 <GoogleMapsButton
                   url="https://maps.app.goo.gl/it2rKAKRhp2kzAx29?g_st=awb"
@@ -749,7 +754,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({ property
                         required
                         value={visitPhone}
                         onChange={(e) => setVisitPhone(e.target.value)}
-                        placeholder="+91 98XXX XXXXX"
+                        placeholder="Enter your mobile number"
                         className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
                       />
                     </div>

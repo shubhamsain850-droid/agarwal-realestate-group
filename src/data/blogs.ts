@@ -8,6 +8,8 @@ export interface BlogArticle {
   publishedDate: string;
   targetKeywords: string[];
   coverImage: string;
+  coverImageAlt: string;
+  coverImageCredit: string;
   summary: string;
   sections: {
     heading: string;
@@ -41,7 +43,9 @@ export const FLAGSHIP_BLOGS: BlogArticle[] = [
       'Weekend Farms Ajmer Road Jaipur',
       'Flipkart Amazon warehouse belt Hirapura'
     ],
-    coverImage: '/properties/weekend-farms-hirapura/site-1-gate-view.jpg',
+    coverImage: '/blog-covers/mahindra-world-city-jaipur.png',
+    coverImageAlt: 'Office campus and landscaped road at Mahindra World City, Jaipur',
+    coverImageCredit: 'Mahindra Lifespaces',
     summary:
       'While central Jaipur residential zones face steep entry costs, the Hirapura – Mahindra World City SEZ corridor has emerged as a dual-engine growth zone powered by corporate IT campuses and national e-commerce fulfillment hubs.',
     sections: [
@@ -110,7 +114,9 @@ export const FLAGSHIP_BLOGS: BlogArticle[] = [
       'Rajasthan land buying legal checklist',
       'Tehsil registry property Jaipur'
     ],
-    coverImage: '/properties/weekend-farms-hirapura/site-4-plots-boundary.jpg',
+    coverImage: '/blog-covers/jaipur-aerial-tripolia.jpg',
+    coverImageAlt: 'Aerial view of Tripolia Bazaar and Jaipur’s historic urban grid',
+    coverImageCredit: 'Barun Ghosh / Unsplash',
     summary:
       'Confused between JDA Patta, Section 90-A approved land, and Agriculture Tehsil Registry? Understand exact legal distinctions, title verification steps on Apna Khata, and realistic bank financing structures in Jaipur.',
     sections: [
@@ -183,7 +189,9 @@ export const FLAGSHIP_BLOGS: BlogArticle[] = [
       'Best farmhouse belt Ajmer Road Jaipur',
       'Boraj farmhouse rates vs Hirapura'
     ],
-    coverImage: '/properties/weekend-farms-hirapura/site-3-wide-road.jpg',
+    coverImage: '/blog-covers/ajmer-road-jaipur-ginger.jpg',
+    coverImageAlt: 'Ajmer Road corridor near Heerapura, Jaipur',
+    coverImageCredit: 'Ginger Hotels',
     summary:
       'How should a buyer choose between JDA plots in Bhankrota, townships near Mahapura, farmhouse estates in Hirapura (Mahindra SEZ), or distant retreats toward Boraj and Bagru? Here is the transparent numbers-driven breakdown.',
     sections: [
@@ -232,7 +240,9 @@ export const FLAGSHIP_BLOGS: BlogArticle[] = [
       'Diggi Road Renwal Road plots Jaipur',
       'Ajmer Road logistics warehousing Jaipur'
     ],
-    coverImage: '/properties/weekend-farms-hirapura/site-8-development.jpg',
+    coverImage: '/blog-covers/jaipur-jda-flyover.jpg',
+    coverImageAlt: 'Multi-level road and rail flyover infrastructure in Jaipur',
+    coverImageCredit: 'Jaipur Development Authority',
     summary:
       'Infrastructure corridors determine long-term real estate winners. Discover how the Jaipur Ring Road, Muhana Mandi link, Diggi–Renwal highway, and NH-48 intersections amplify land demand in the Hirapura – Mahindra SEZ micro-market.',
     sections: [
@@ -281,7 +291,9 @@ export const FLAGSHIP_BLOGS: BlogArticle[] = [
       'RERA approved plots near Ring Road Jaipur',
       'Sanganer Diggi Malpura Road plots price per gaj'
     ],
-    coverImage: '/properties/ds-enclave-balawala/site-1-entrance-gate.jpg',
+    coverImage: '/blog-covers/jaipur-night-road.jpg',
+    coverImageAlt: 'Jaipur road network at night',
+    coverImageCredit: 'VED / Unsplash',
     summary:
       'With inner Tonk Road and Mansarovar nearing saturation, homebuyers and investors are turning toward JDA & RERA approved gated townships along Balawala and Diggi Road near the Jaipur Ring Road intersection.',
     sections: [
@@ -344,7 +356,9 @@ export const FLAGSHIP_BLOGS: BlogArticle[] = [
       'Hargun ki Nangal Charanwala Sanganer plots',
       'Plots near Bagra Hospital Mahatma Gandhi Hospital Jaipur'
     ],
-    coverImage: '/properties/ds-enclave-balawala/site-3-plots-curbstone.jpg',
+    coverImage: '/blog-covers/jaipur-aerial-nahargarh.jpg',
+    coverImageAlt: 'Aerial city view of Jaipur from the Nahargarh side',
+    coverImageCredit: 'Maninder Sidhu / Unsplash',
     summary:
       'Choosing the right plot size and verifying physical township infrastructure — underground sewerage, water & electricity lines, rainwater harvesting, JDA proposal plans, and surrounding hospitals & schools — protects both lifestyle comfort and resale liquidity.',
     sections: [

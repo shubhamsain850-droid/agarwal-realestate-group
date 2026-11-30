@@ -2,6 +2,7 @@ import React from 'react';
 import { ShieldCheck, Compass, MapPin, CheckCircle2, MessageCircle, Eye } from 'lucide-react';
 import type { Property } from '../types/property';
 import { GoogleMapsButton } from './GoogleMapsButton';
+import { createWhatsAppUrl } from '../data/contact';
 
 interface PropertyCardProps {
   property: Property;
@@ -33,7 +34,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
 
   const getWhatsappLink = () => {
     const text = `Hello Ajarwal Real Estate Group! I would like to inquire about "${property.title}" (${property.priceDisplay}, ${property.subLocation}). Please share the verified layout plan, brochure, and video tour.`;
-    return `https://wa.me/919829000000?text=${encodeURIComponent(text)}`;
+    return createWhatsAppUrl(text);
   };
 
   return (
@@ -50,6 +51,15 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({
           loading="lazy"
         />
         <div className="media-scrim-dark absolute inset-0" />
+
+        <div className="absolute top-3 right-3 z-10 rounded-full border border-amber-300/70 bg-slate-950/80 p-1 shadow-lg shadow-slate-950/30 backdrop-blur-md">
+          <img
+            src="/logo-emblem-sandstone.jpg"
+            alt=""
+            aria-hidden="true"
+            className="h-9 w-9 rounded-full border border-amber-300/70 object-cover"
+          />
+        </div>
 
         {/* Top Badges */}
         <div className="media-overlay-dark absolute top-3 left-3 flex flex-wrap items-center gap-1.5">

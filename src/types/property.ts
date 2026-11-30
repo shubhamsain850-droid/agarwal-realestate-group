@@ -6,7 +6,7 @@ export const PROJECT_CITIES: { id: ProjectCity | 'all'; label: string }[] = [
   { id: 'Mumbai', label: 'Mumbai' }
 ];
 
-export type PropertyCategory = 'plot' | 'villa' | 'farmhouse' | 'commercial' | 'land' | 'hotel-resort';
+export type PropertyCategory = 'plot' | 'villa' | 'farmhouse' | 'commercial' | 'land' | 'hotel-resort' | 'apartment';
 
 export interface Property {
   id: string;

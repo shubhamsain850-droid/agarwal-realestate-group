@@ -22,9 +22,9 @@ export const PROPERTIES_DATA: Property[] = [
     bankLoanAvailable: true,
     bankLoanPercentage: 70,
     featured: true,
-    heroPoster: '/properties/weekend-farms-hirapura/hero-brochure-poster.jpg',
-    cardCover: '/properties/weekend-farms-hirapura/card-brochure-cover.jpg',
-    detailBanner: '/properties/weekend-farms-hirapura/detail-banner-poster.jpg',
+    heroPoster: '/properties/weekend-farms-hirapura/site-1-gate-view.jpg',
+    cardCover: '/properties/weekend-farms-hirapura/site-1-gate-view.jpg',
+    detailBanner: '/properties/weekend-farms-hirapura/site-1-gate-view.jpg',
     googleMapsUrl: 'https://maps.app.goo.gl/ZEpzibi6mF9D3g1h6',
     layoutMapPdf: '/maps/weekend-farms-hirapura-map.pdf',
     images: [
@@ -175,6 +175,9 @@ export const PROPERTIES_DATA: Property[] = [
     bankLoanAvailable: true,
     bankLoanPercentage: 50,
     featured: true,
+    heroPoster: '/properties/ds-enclave-balawala/site-2-interlock-road.jpg',
+    cardCover: '/properties/ds-enclave-balawala/site-2-interlock-road.jpg',
+    detailBanner: '/properties/ds-enclave-balawala/site-2-interlock-road.jpg',
     googleMapsUrl: 'https://maps.app.goo.gl/fmdo4ffs1ZFVvCyKA',
     layoutMapPdf: '/maps/ds-enclave-balawala-plan.pdf',
     mapDescription:

@@ -42,11 +42,11 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onSelectBlog }) => {
               <div className="relative sm:w-48 md:w-52 h-44 sm:h-auto shrink-0 overflow-hidden bg-slate-950">
                 <img
                   src={blog.coverImage}
-                  alt={blog.title}
+                  alt={blog.coverImageAlt}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                 />
-                <div className="media-scrim-dark absolute inset-0 opacity-75" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/10 to-slate-950/15" />
                 <span className="media-overlay-dark absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#140c09]/90 border border-amber-500/40 text-amber-300 text-[10px] font-bold uppercase tracking-wider">
                   {blog.category}
                 </span>

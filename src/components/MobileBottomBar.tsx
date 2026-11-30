@@ -1,13 +1,17 @@
 import React from 'react';
 import { MessageCircle, Calculator, Sparkles, Building2 } from 'lucide-react';
+import { createWhatsAppUrl } from '../data/contact';
+import type { ProjectCity } from '../types/property';
 
 interface MobileBottomBarProps {
+  activeCity: ProjectCity;
   onOpenAiCall: () => void;
   onOpenCalculator: () => void;
   onScrollToProperties: () => void;
 }
 
 export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({
+  activeCity,
   onOpenAiCall,
   onOpenCalculator,
   onScrollToProperties
@@ -47,7 +51,7 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({
 
         {/* WhatsApp Quick Link */}
         <a
-          href="https://wa.me/919829000000?text=Hello%20Ajarwal%20Real%20Estate%20Group!%20I%20am%20interested%20in%20Weekend%20Farms%20Hirapura%20near%20Mahindra%20SEZ."
+          href={createWhatsAppUrl(`Hello Ajarwal Real Estate Group! I am interested in ${activeCity} properties.`)}
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-col items-center justify-center py-1 px-1 rounded-xl text-slate-400 hover:text-white hover:bg-slate-900 active:scale-95 transition cursor-pointer"

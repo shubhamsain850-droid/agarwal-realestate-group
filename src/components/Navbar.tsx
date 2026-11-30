@@ -1,10 +1,17 @@
 import React, { useState, useMemo } from 'react';
 import { MessageCircle, Menu, X, Palette, ChevronDown, MapPin, Calculator } from 'lucide-react';
-import type { PropertyCategory } from '../types/property';
+import { PROJECT_CITIES, type ProjectCity, type PropertyCategory } from '../types/property';
 import { useRealEstateTheme } from '../context/ThemeContext';
 import { PROPERTIES_DATA } from '../data/properties';
+import { createWhatsAppUrl } from '../data/contact';
+
+const CITY_OPTIONS = PROJECT_CITIES.filter(
+  (city): city is { id: ProjectCity; label: string } => city.id !== 'all'
+);
 
 interface NavbarProps {
+  activeCity: ProjectCity;
+  onSelectCity: (city: ProjectCity) => void;
   activeCategory: PropertyCategory | 'all';
   activeSubCategory: string;
   onSelectCategory: (cat: PropertyCategory | 'all', subCategory?: string, shouldScroll?: boolean) => void;
@@ -14,6 +21,8 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
+  activeCity,
+  onSelectCity,
   activeCategory,
   activeSubCategory,
   onSelectCategory,
@@ -32,7 +41,8 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'farmhouse', label: 'Farmhouses' },
     { id: 'commercial', label: 'Commercial' },
     { id: 'land', label: '90A' },
-    { id: 'hotel-resort', label: 'Hotel & Resort' }
+    { id: 'hotel-resort', label: 'Hotel & Resort' },
+    { id: 'apartment', label: 'Apartments' }
   ];
 
   // Dynamically map area subcategories per category from real properties
@@ -41,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     navCategories.forEach((cat) => {
       if (cat.id === 'all') return;
       const counts = new Map<string, number>();
-      PROPERTIES_DATA.filter((p) => p.category === cat.id).forEach((p) => {
+      PROPERTIES_DATA.filter((p) => p.city === activeCity && p.category === cat.id).forEach((p) => {
         if (p.subCategory) {
           counts.set(p.subCategory, (counts.get(p.subCategory) || 0) + 1);
         }
@@ -49,6 +59,15 @@ export const Navbar: React.FC<NavbarProps> = ({
       map[cat.id] = Array.from(counts.entries()).map(([name, count]) => ({ name, count }));
     });
     return map;
+  }, [activeCity]);
+
+  const cityProjectCounts = useMemo(() => {
+    return Object.fromEntries(
+      CITY_OPTIONS.map((city) => [
+        city.id,
+        PROPERTIES_DATA.filter((property) => property.city === city.id).length
+      ])
+    ) as Record<ProjectCity, number>;
   }, []);
 
   return (
@@ -58,10 +77,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
           {/* Logo & Brand Identity */}
-          <div
-            onClick={() => onSelectCategory('all', 'all', false)}
-            className="flex items-center gap-2.5 sm:gap-3.5 shrink-0 cursor-pointer"
-          >
+          <a href="/" aria-label="Ajarwal Real Estate Group home" className="flex items-center gap-2.5 sm:gap-3.5 shrink-0 cursor-pointer">
             <div className="relative shrink-0">
               <img
                 src="/logo-emblem-sandstone.jpg"
@@ -77,10 +93,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 REAL ESTATE GROUP
               </span>
             </div>
-          </div>
+          </a>
 
           {/* Desktop Action Buttons & Utility Links */}
-          <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <button
               onClick={onOpenInsights}
               className="px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-amber-400 hover:bg-slate-900/60 transition cursor-pointer"
@@ -112,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             <a
-              href="https://wa.me/919829000000?text=Hello%20Ajarwal%20Real%20Estate%20Group!%20I%20am%20interested%20in%20verified%20properties%20in%20Jaipur."
+              href={createWhatsAppUrl(`Hello Ajarwal Real Estate Group! I am interested in verified properties in ${activeCity}.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-slate-950 bg-gradient-to-r from-amber-500 via-[#df9b58] to-[#c86446] hover:brightness-110 shadow-md shadow-amber-950/60 transition"
@@ -123,9 +139,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Mobile Actions (WhatsApp + Theme + Menu) */}
-          <div className="sm:hidden flex items-center gap-1.5">
+          <div className="lg:hidden flex items-center gap-1.5">
             <a
-              href="https://wa.me/919829000000?text=Hello%20Ajarwal%20Real%20Estate%20Group!%20I%20am%20interested%20in%20verified%20properties%20in%20Jaipur."
+              href={createWhatsAppUrl(`Hello Ajarwal Real Estate Group! I am interested in verified properties in ${activeCity}.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-950 bg-gradient-to-r from-amber-500 via-[#df9b58] to-[#c86446]"
@@ -147,15 +163,44 @@ export const Navbar: React.FC<NavbarProps> = ({
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
-          <div className="hidden sm:flex lg:hidden items-center gap-2">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white border border-slate-800 cursor-pointer"
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
         </div>
+        </div>
+      </div>
+
+      {/* City selector: all navigation and listings follow this active market. */}
+      <div className="city-selector-row w-full border-t border-slate-800/70 bg-slate-950/75">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-4">
+          <div className="hidden sm:block min-w-0">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-amber-400">Explore by city</p>
+            <p className="text-[10px] text-slate-400">Browse a location-specific portfolio</p>
+          </div>
+          <div role="group" aria-label="Choose property city" className="grid grid-cols-2 gap-1.5 sm:w-auto sm:min-w-[390px] sm:max-w-[480px]">
+            {CITY_OPTIONS.map((city) => {
+              const isActive = activeCity === city.id;
+              const projectCount = cityProjectCounts[city.id];
+              return (
+                <button
+                  key={city.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => onSelectCity(city.id)}
+                  className={`flex min-w-0 items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition sm:px-4 ${
+                    isActive
+                      ? 'border-amber-400/70 bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-transparent text-white shadow-[inset_0_0_0_1px_rgba(251,191,36,0.12)]'
+                      : 'border-slate-800 bg-slate-900/60 text-slate-300 hover:border-amber-500/35 hover:bg-slate-900'
+                  }`}
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <MapPin className={`h-4 w-4 shrink-0 ${isActive ? 'text-amber-300' : 'text-slate-500'}`} />
+                    <span className="truncate text-xs sm:text-sm font-extrabold">{city.label}</span>
+                  </span>
+                  <span className={`shrink-0 text-[9px] sm:text-[10px] font-semibold ${isActive ? 'text-amber-200' : 'text-slate-500'}`}>
+                    {projectCount ? `${projectCount} live` : 'Coming soon'}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 

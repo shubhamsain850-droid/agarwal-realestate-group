@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Calculator, ArrowRight } from 'lucide-react';
+import { createWhatsAppUrl } from '../data/contact';
 
 interface EmiCalculatorProps {
   onClose?: () => void;
@@ -190,7 +191,7 @@ export const EmiCalculator: React.FC<EmiCalculatorProps> = ({ onClose }) => {
 
           <div className="mt-6">
             <a
-              href="https://wa.me/919829000000?text=Hello%20Ajarwal%20Real%20Estate%20Group!%20I%20would%20like%20to%20check%20bank%20loan%20eligibility%20and%20EMI%20for%20Bhankrota%20properties."
+              href={createWhatsAppUrl('Hello Ajarwal Real Estate Group! I would like to check bank loan eligibility and EMI for Bhankrota properties.')}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-lg transition"

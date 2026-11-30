@@ -100,7 +100,7 @@ export const PartnerSection: React.FC<PartnerSectionProps> = ({ onClose }) => {
                 required
                 value={landDetails.phone}
                 onChange={(e) => setLandDetails({ ...landDetails, phone: e.target.value })}
-                placeholder="+91 98290 XXXXX"
+                placeholder="Enter your mobile number"
                 className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-500"
               />
             </div>
