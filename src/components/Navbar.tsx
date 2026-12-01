@@ -1,9 +1,7 @@
 import React, { useState, useMemo } from 'react';
-import { MessageCircle, Menu, X, Palette, ChevronDown, MapPin, Calculator } from 'lucide-react';
+import { Menu, X, ChevronDown, MapPin, Calculator } from 'lucide-react';
 import { PROJECT_CITIES, type ProjectCity, type PropertyCategory } from '../types/property';
-import { useRealEstateTheme } from '../context/ThemeContext';
 import { PROPERTIES_DATA } from '../data/properties';
-import { createWhatsAppUrl } from '../data/contact';
 
 const CITY_OPTIONS = PROJECT_CITIES.filter(
   (city): city is { id: ProjectCity; label: string } => city.id !== 'all'
@@ -31,8 +29,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenInsights
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [cityMenuOpen, setCityMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<PropertyCategory | 'all' | null>(null);
-  const { themeConfig, openThemeModal } = useRealEstateTheme();
 
   const navCategories: { id: PropertyCategory | 'all'; label: string }[] = [
     { id: 'all', label: 'All Properties' },
@@ -70,26 +68,95 @@ export const Navbar: React.FC<NavbarProps> = ({
     ) as Record<ProjectCity, number>;
   }, []);
 
+  const cityDropdown = (
+    <div
+      className="relative"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setCityMenuOpen(false);
+        }
+      }}
+    >
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={cityMenuOpen}
+        onClick={() => setCityMenuOpen((prev) => !prev)}
+        className="inline-flex min-w-[112px] sm:min-w-[150px] items-center justify-between gap-2 rounded-full border border-amber-400/45 bg-slate-900/80 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-slate-900 shadow-sm transition hover:border-amber-300 hover:bg-slate-900"
+      >
+        <span className="flex items-center gap-1.5 sm:gap-2">
+          <span>{activeCity}</span>
+          <MapPin className="h-4 w-4 text-amber-400" aria-hidden="true" />
+        </span>
+        <ChevronDown
+          className={`h-4 w-4 text-amber-300 transition-transform ${cityMenuOpen ? 'rotate-180' : ''}`}
+        />
+      </button>
+
+      {cityMenuOpen && (
+        <div
+          role="listbox"
+          aria-label="Choose property city"
+          className="absolute left-1/2 top-full z-50 mt-2 w-56 -translate-x-1/2 overflow-hidden rounded-2xl border border-amber-400/30 bg-slate-950 p-1.5 shadow-2xl"
+        >
+          {CITY_OPTIONS.map((city) => {
+            const isActive = activeCity === city.id;
+            const projectCount = cityProjectCounts[city.id];
+            return (
+              <button
+                key={city.id}
+                type="button"
+                role="option"
+                aria-selected={isActive}
+                onClick={() => {
+                  onSelectCity(city.id);
+                  setCityMenuOpen(false);
+                }}
+                className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition ${
+                  isActive
+                    ? 'bg-amber-400/15 text-slate-900'
+                    : 'text-slate-200 hover:bg-slate-800'
+                }`}
+              >
+                <span className="flex items-center gap-2 font-bold">
+                  <MapPin className="h-4 w-4 text-amber-400" aria-hidden="true" />
+                  {city.label}
+                </span>
+                <span
+                  className={`text-[10px] font-semibold ${
+                    isActive ? 'text-amber-300' : 'text-slate-400'
+                  }`}
+                >
+                  {projectCount ? `${projectCount} live` : 'Coming soon'}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <header className="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 text-white shadow-xl">
-      {/* Main Logo & WhatsApp Row */}
+      {/* Main Logo & Actions Row */}
       <div className="header-brand-row w-full transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
+          <div className="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-4">
           {/* Logo & Brand Identity */}
           <a href="/" aria-label="Ajarwal Real Estate Group home" className="flex items-center gap-2.5 sm:gap-3.5 shrink-0 cursor-pointer">
             <div className="relative shrink-0">
               <img
                 src="/logo-emblem-sandstone.jpg"
                 alt="Ajarwal Real Estate Group Emblem"
-                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-amber-400/90 shadow-[0_0_15px_rgba(223,155,88,0.35)]"
+                className="w-8 h-8 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-amber-400/90 shadow-[0_0_15px_rgba(223,155,88,0.35)]"
               />
             </div>
             <div className="flex flex-col justify-center shrink-0">
-              <span className="font-serif font-black text-lg sm:text-2xl tracking-[0.06em] text-white leading-none">
+              <span className="font-serif font-black text-base sm:text-2xl tracking-[0.06em] text-white leading-none">
                 AJARWAL
               </span>
-              <span className="text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.2em] sm:tracking-[0.24em] text-amber-400 mt-0.5 sm:mt-1 whitespace-nowrap">
+              <span className="text-[7px] sm:text-[11px] font-bold uppercase tracking-[0.13em] sm:tracking-[0.24em] text-amber-400 mt-0.5 sm:mt-1 whitespace-nowrap">
                 REAL ESTATE GROUP
               </span>
             </div>
@@ -97,6 +164,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Desktop Action Buttons & Utility Links */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+            {cityDropdown}
             <button
               onClick={onOpenInsights}
               className="px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-amber-400 hover:bg-slate-900/60 transition cursor-pointer"
@@ -111,51 +179,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>EMI Calc</span>
             </button>
 
-            {/* Theme Selector Icon Button */}
-            <button
-              onClick={openThemeModal}
-              className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 hover:border-amber-400/60 text-amber-400 transition cursor-pointer"
-              title="Change Website Theme"
-            >
-              <Palette className="w-4 h-4" />
-            </button>
-
             <button
               onClick={onOpenPartnerModal}
               className="px-3 py-2 rounded-xl text-xs font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 transition cursor-pointer"
             >
               Partner Desk
             </button>
-
-            <a
-              href={createWhatsAppUrl(`Hello Ajarwal Real Estate Group! I am interested in verified properties in ${activeCity}.`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-slate-950 bg-gradient-to-r from-amber-500 via-[#df9b58] to-[#c86446] hover:brightness-110 shadow-md shadow-amber-950/60 transition"
-            >
-              <MessageCircle className="w-4 h-4 text-slate-950" />
-              <span>WhatsApp</span>
-            </a>
           </div>
 
-          {/* Mobile Actions (WhatsApp + Theme + Menu) */}
-          <div className="lg:hidden flex items-center gap-1.5">
-            <a
-              href={createWhatsAppUrl(`Hello Ajarwal Real Estate Group! I am interested in verified properties in ${activeCity}.`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-950 bg-gradient-to-r from-amber-500 via-[#df9b58] to-[#c86446]"
-            >
-              <MessageCircle className="w-3.5 h-3.5 text-slate-950" />
-              <span>WhatsApp</span>
-            </a>
-            <button
-              onClick={openThemeModal}
-              className="p-2 rounded-xl bg-slate-900 text-amber-400 border border-slate-800 cursor-pointer"
-              title="Select Theme"
-            >
-              <Palette className="w-4 h-4" />
-            </button>
+          {/* Mobile Actions (City Selector + Menu) */}
+          <div className="lg:hidden flex items-center gap-1.5 shrink-0">
+            {cityDropdown}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white border border-slate-800 cursor-pointer"
@@ -167,47 +201,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* City selector: all navigation and listings follow this active market. */}
-      <div className="city-selector-row w-full border-t border-slate-800/70 bg-slate-950/75">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-4">
-          <div className="hidden sm:block min-w-0">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-amber-400">Explore by city</p>
-            <p className="text-[10px] text-slate-400">Browse a location-specific portfolio</p>
-          </div>
-          <div role="group" aria-label="Choose property city" className="grid grid-cols-2 gap-1.5 sm:w-auto sm:min-w-[390px] sm:max-w-[480px]">
-            {CITY_OPTIONS.map((city) => {
-              const isActive = activeCity === city.id;
-              const projectCount = cityProjectCounts[city.id];
-              return (
-                <button
-                  key={city.id}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => onSelectCity(city.id)}
-                  className={`flex min-w-0 items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition sm:px-4 ${
-                    isActive
-                      ? 'border-amber-400/70 bg-gradient-to-r from-amber-500/20 via-amber-500/10 to-transparent text-white shadow-[inset_0_0_0_1px_rgba(251,191,36,0.12)]'
-                      : 'border-slate-800 bg-slate-900/60 text-slate-300 hover:border-amber-500/35 hover:bg-slate-900'
-                  }`}
-                >
-                  <span className="flex min-w-0 items-center gap-2">
-                    <MapPin className={`h-4 w-4 shrink-0 ${isActive ? 'text-amber-300' : 'text-slate-500'}`} />
-                    <span className="truncate text-xs sm:text-sm font-extrabold">{city.label}</span>
-                  </span>
-                  <span className={`shrink-0 text-[9px] sm:text-[10px] font-semibold ${isActive ? 'text-amber-200' : 'text-slate-500'}`}>
-                    {projectCount ? `${projectCount} live` : 'Coming soon'}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Full-Width Edge-to-Edge Category Navigation Bar Below Logo & WhatsApp */}
+      {/* Full-Width Edge-to-Edge Category Navigation Bar Below Logo */}
       <div className="category-bar-wrapper category-mobile-strip w-full border-t border-slate-800/80 bg-slate-950/95">
         <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-          <nav className="category-bar flex items-center justify-start lg:justify-center gap-2 overflow-x-auto lg:overflow-visible no-scrollbar py-2.5 px-1.5 sm:px-1">
+          <nav className="category-bar flex items-center justify-start lg:justify-center gap-2 overflow-x-auto lg:overflow-visible no-scrollbar py-1.5 px-1.5 sm:px-1">
             {navCategories.map((item) => {
               const subs = categorySubMap[item.id] || [];
               const hasSubs = subs.length > 0;
@@ -394,17 +391,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
 
           <div className="pt-2 border-t border-slate-800 flex flex-col gap-2">
-            <button
-              onClick={() => {
-                openThemeModal();
-                setMobileMenuOpen(false);
-              }}
-              className="w-full py-2.5 px-3 text-center text-xs font-bold bg-slate-800 text-amber-400 border border-amber-500/30 rounded-xl flex items-center justify-center gap-2"
-            >
-              <Palette className="w-4 h-4" />
-              <span>Change Website Theme ({themeConfig.name})</span>
-            </button>
-
             <button
               onClick={() => {
                 onOpenInsights();

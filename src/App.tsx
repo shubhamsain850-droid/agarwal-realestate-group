@@ -11,7 +11,6 @@ import { BlogReaderPage } from './components/BlogReaderPage';
 import { PartnerSection } from './components/PartnerSection';
 import { Footer } from './components/Footer';
 import { MobileBottomBar } from './components/MobileBottomBar';
-import { ThemeSelectorModal } from './components/ThemeSelectorModal';
 import { InfoPage, type InfoPageKind } from './components/InfoPage';
 import { PROPERTIES_DATA } from './data/properties';
 import type { ProjectCity, Property, PropertyCategory } from './types/property';
@@ -300,7 +299,7 @@ export function App() {
           />
 
           {/* Main Property Listings Section */}
-          <main id="properties" className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 w-full">
+          <main id="properties" className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 w-full scroll-mt-48 sm:scroll-mt-40">
             {/* Listings Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-slate-800/80 gap-3">
               <div>
@@ -366,7 +365,7 @@ export function App() {
 
             {/* Properties Grid */}
             {filteredProperties.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+              <div className="mx-auto grid w-full grid-cols-1 sm:grid-cols-2 min-[1100px]:grid-cols-3 gap-4 lg:gap-5">
                 {filteredProperties.map((prop) => (
                   <PropertyCard
                     key={prop.id}
@@ -441,9 +440,6 @@ export function App() {
 
       {/* Floating AI Voice & Chat Assistant (Pooja) */}
       <AiAssistant />
-
-      {/* Real Estate Theme Selector Modal */}
-      <ThemeSelectorModal />
 
       {/* Mobile Sticky Quick Action Bar */}
       <MobileBottomBar
